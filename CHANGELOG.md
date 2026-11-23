@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.3.2-docs-7 — dsh / hermes consumer slots for the FII decks
+
+- Added per-consumer thin deltas to the three FII deck workspaces (`fii_2026_zh_tw`,
+  `fii_2026_zh_cn`, `fii_2026_en`): each now has a `dsh/` slot holding the source native PPTX
+  (`FII_PPT_Template_*.pptx`, SHA-256 recorded in each registry) plus a dsh consumer registry
+  (`<deck_id>.registry.md`) covering spec, design tokens, page-number rule, and the
+  Edit Native PPTX round-trip call path for dsh / dsh-ppt-master-wrapper users.
+- The native PPTX are the same 5-slide source files the team works from; `decks_index.json`
+  stays byte-identical because its `page_count=4` means the opencode SVG prototype slot count,
+  which is unchanged. dsh discovery lives in each `dsh/<deck_id>.registry.md` instead.
+- Documented the multi-consumer layout in `decks/README.md`: the existing opencode layer is
+  untouched, the dsh `dsh/` slot is new, and `hermes/` is reserved for a future
+  hermes-agent / ppt-master consumer layer (not yet created; README marks it reserved).
+  Added a dsh install snippet and the 5-slide / `page_count=4` semantic warning.
+- Version stays `2.3.2` (docs-only entry).
+
 ## 2.3.2-docs-6 — Automatic total page numbers for the FII decks
 
 - **Root cause confirmed.** PowerPoint exposes only a current-page `slidenum` field; it has no total-slides field (unlike Word's `NUMPAGES`). Upstream PPT Master `v6.10.0` has no total-page feature either, so `/N` was previously a literal that never changed after a slide was added.

@@ -49,6 +49,25 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\addins\install_page_totals.ps1
 細節與移除方式見 [`addins/README.md`](../addins/README.md)；同步腳本用法見
 [`tools/sync_page_totals.py`](../tools/sync_page_totals.py)。
 
+## 消費者導入（多消費者層）
+
+同一份 FII 版模可被不同 PPT-Master 消費者引用；採用「单一源 + 統一索引 + 每消費者薄增量」：
+原生版模與註冊檔只存一份並放進 repo 簡報版模區（`packs/ppt-master/decks/`），各消費者層只放
+它的載體與薄差異，不重複整份契約（契约本体留在 round-trip 工作区文件）。
+
+| 消費者 | 載體（薄增量） | 位置 |
+|---|---|---|
+| `opencode` / `ppt-master` Skill | SVG 原型 + `design_spec.md` + `images/`（現況，不變） | `fii_2026_*/templates/`、`fii_2026_*/images/` |
+| `dsh` / `dsh-ppt-master-wrapper` | 原生 PPTX + 註冊檔（`*.registry.md`） | `fii_2026_*/dsh/` |
+| `hermes-agent` / `ppt-master`（預留） | 待建（載體與註冊檔仿 `dsh/` 槽） | 未來 `fii_2026_*/hermes/` |
+
+統一索引：
+- `decks_index.json` 是 opencode 消費者層的 discovery（`page_count` = SVG 原型槽數 = 4）。
+- dsh 消費者層的 discovery 是各自 `dsh/<deck_id>.registry.md`（規格、設計 Tokens、頁碼規則、
+  調用方式）；索引保持紧凑，不重複整份契约。
+
+`_Archive/` 舊版不屬上述消費層，無註冊檔。
+
 ## 導入方式
 
 安裝 PPT Master Skill 後，將需要的語系 Deck 複製到已安裝 Skill 的 `templates/decks/`
@@ -87,8 +106,39 @@ cp ./decks/decks_index.json "$decks/"
 > `~/.agents/skills/ppt-master/`（`npx skills add -g -a opencode` 的實際落點）。上例使用原生路徑，
 > 若是用 `npx skills add` 安裝，請把 `decks` 變數改為 `"$HOME/.agents/skills/ppt-master/templates/decks"`。
 
+### dsh / dsh-ppt-master-wrapper 導入
+
+安裝 `dsh-ppt-master-wrapper` Skill 後，將需要的語系原生 PPTX 複製到已安裝 Skill 的
+`templates/`（或個人模板層），並以 **Edit Native PPTX** 路由導入 round-trip 工作區：
+
+```powershell
+$skill = "$env:USERPROFILE\.dsh\profiles\web\node_modules\dsh-ppt-master-wrapper\skills\ppt-master"
+Copy-Item ".\decks\fii_2026_zh_tw\dsh\FII_PPT_Template_繁體中文.pptx" "$skill\templates" -Force
+```
+
+導入 round-trip：
+
+```text
+python "<SKILL_DIR>/scripts/pptx_to_svg.py" "<已複製的 PPTX>" -o "projects/fii_tpl_<語系>_<YYYYMMDD>" --roundtrip --inheritance-mode both
+```
+
+每語系 `dsh/` 槽內有：原生 PPTX（`FII_PPT_Template_*.pptx`，SHA-256 見註冊檔）+ 註冊檔
+`<deck_id>.registry.md`（規格、設計 Tokens、頁碼規則、調用方式）。註冊檔即 dsh 側的
+discovery（對應 opencode 的 `decks_index.json`），契约本体留在 round-trip 工作区文件。
+
+> 頁數提醒：原生 PPTX 實為 **5 頁**（封面、目录、內容×2、結尾）；`decks_index.json` 的
+> `page_count=4` 是 opencode 的 SVG 原型槽數（封面/目录/內容/結尾 4 張），兩者意義不同，
+> 不要誤用。总頁數 `/N` 須一次手動設置（檢視 → 幻灯片母版，第 3 版式「标题和内容」），
+> 詳見各註冊檔「頁碼規則」。
+
+### hermes-agent / ppt-master（預留）
+
+未来新增 `hermes-agent`/`ppt-master` 引用時，會在每個 Deck 建立 `hermes/` 槽（載體格式與註冊檔
+仿 `dsh/` 槽），並同步更新本 README 與註冊檔。目前該槽位尚未建立，勿複製開放內容到未建立的槽。
+
 ## 註冊
 
-`decks_index.json` 是本目錄 Deck 的 discovery 來源。新增或修改 Deck 時必須同步更新
-此索引，與 PPT Master 的 `templates/decks/decks_index.json` 格式一致。`_Archive/`
-內的舊版不註冊。
+`decks_index.json` 是 **opencode 消費層** 的 discovery 來源（格式與 PPT Master
+`templates/decks/decks_index.json` 一致）。新增或修改 Deck 時必須同步更新此索引。
+dsh 消費層的 discovery 在各自 `dsh/<deck_id>.registry.md`，新增語系時同步建立註冊檔。
+`_Archive/` 內的舊版不註冊。
