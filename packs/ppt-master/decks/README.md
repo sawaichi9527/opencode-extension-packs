@@ -135,6 +135,9 @@ discovery（對應 opencode 的 `decks_index.json`），契约本体留在 round
 
 未来新增 `hermes-agent`/`ppt-master` 引用時，會在每個 Deck 建立 `hermes/` 槽（載體格式與註冊檔
 仿 `dsh/` 槽），並同步更新本 README 與註冊檔。目前該槽位尚未建立，勿複製開放內容到未建立的槽。
+**hermes-agent 補充說明見 [`HERMES_SLOT_GUIDE.md`](./HERMES_SLOT_GUIDE.md)**：情境 A（既有 FII
+Deck 補建 hermes 槽）與情境 B（全新 hermes 版模）步驟、命名/註冊規則、頁碼提醒、驗證 checklist
+與「不要做」清单都在該檔，新版模照它補建。
 
 ## 註冊
 

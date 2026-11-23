@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.3.2-docs-8 — Hermes slot guide for future hermes-agent / ppt-master templates
+
+- Added `packs/ppt-master/decks/HERMES_SLOT_GUIDE.md`, a standalone instruction doc for a
+  future hermes-agent / ppt-master consumer layer: how to add a `hermes/` slot to an existing
+  FII deck (situation A) or add a whole new hermes-only deck (situation B), the naming /
+  registry rules (`hermes/<deck_id>.registry.md`, deck-id-aligned like `dsh/`), the page-number
+  reminders (native PPTX 5 slides vs `decks_index.json` `page_count=4`), the pre-push
+  verification checklist (SHA-256 / sizes, commit, push, remote API check), and the
+  "do not" list (keep `decks_index.json` opencode fields intact; never copy content into the
+  still-uncreated `hermes/` slot).
+- `decks/README.md` hermes subsection now links to the guide so a future hermes-agent finds
+  it instead of only a one-line reserved note.
+- Version stays `2.3.2` (docs-only entry).
+
 ## 2.3.2-docs-7 — dsh / hermes consumer slots for the FII decks
 
 - Added per-consumer thin deltas to the three FII deck workspaces (`fii_2026_zh_tw`,
