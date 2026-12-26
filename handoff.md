@@ -12,6 +12,21 @@
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
 | working tree | clean；`main` 三方一致；`v2.6.7` 發布（tag `v2.6.7`）；前版 `v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
 
+## 本次 Session Close 驗證證據（2026-12-26 11:45 +08:00）
+
+環境：Windows 10 LTSC 2021 x64、OpenCode CLI `2.6.7`、PowerShell `7.6.11`、Python `3.15.3`、Node.js `24.18.0`。完整輸出：`C:\Users\Sawaichi\AppData\Local\Temp\opencode\session_close_validation_20261226.log`。
+
+| 檢查 | 命令／方式 | Exit | Duration | 結果 |
+|---|---|---|---|---|
+| essential-core 安裝檢查 | `pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1`（於 `D:\workspace\opencode-essential-core`） | 0 | 0.86s | 8 Skills、6 Commands、2 References 全部 `[OK]`；`Essential Core validation passed.` |
+| extension-packs manifest | `manifest/packs.json` 以 `ConvertFrom-Json` 解析 | 0 | 0.03s | `version=2.6.7`、`packs=16` |
+| extension-packs 本機 skills／command | 8 個 `~/.config/opencode/skills` 與 `commands/grill-me.md` 逐檔 SHA-256 比對 | 0 | 0.11s | `diffs=0`、`grill-me-identical=True` |
+| essential-core 本機 skills | 8 個 `~/.config/opencode/skills` Core 檔案逐檔 SHA-256 比對 | 0 | 0.06s | `diffs=0` |
+| README 相對連結 | 解析 `README.md` 本機連結並檢查存在 | 0 | 0.06s | checked=19、missing=0 |
+| 版本與 remote 同步 | OpenCode／pwsh／安裝版本查詢 + `git ls-remote` | 0 | 2.31s | OpenCode `v2.6.7`、pwsh `7.6.11`、archify `3.4.0`、ppt-master `8.2.0`、codebase-memory-mcp `0.13.0`、token-monitor `0.114.0`、playwright-config `@0.0.88`；`opencode-extension-packs` HEAD=origin=forgejo=`f6d1528`；`opencode-essential-core` HEAD=origin=forgejo=`b11a35f` |
+
+未驗證範圍：本次為文件／Skills／manifest 與本機安裝一致性驗證，無 DUT／硬體或 Runtime 行為變更；未重新執行 OpenCode 2.6.7 內各 Skill 的互動流程（需要實際對話情境），既有 functionality 驗證證據仍為先前主機記錄。OpenCode 執行中的 session 若尚未重啟，可能仍載入舊版 skill／command 文字。
+
 ## 2.6.7 變更（2026-12-26）
 
 - 版號 `2.3.2` → **`2.6.7`**：依「版號 = 該次檢討時基於驗證的 OpenCode 版本」規則，對齊 OpenCode 目前最新版本 **2.6.7**（`sst/opencode`／`anomalyco/opencode` GitHub release `v2.6.7`，2026-12-22 發布；2026-12-26 以 API 確認）。同步更新 `VERSION`、`manifest/packs.json`、根 `README.md` 狀態與版號說明、本文件。
