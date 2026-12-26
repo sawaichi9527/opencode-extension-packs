@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/sawaichi9527/opencode-extension-packs",
-  "version": "2.3.2",
+  "version": "2.6.7",
   "defaultPacks": ["grill-me"],
   "packs": [
     {

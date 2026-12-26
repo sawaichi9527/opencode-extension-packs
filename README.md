@@ -1,6 +1,6 @@
 # OpenCode Extension Packs
 
-> 狀態：**`v2.3.2`**（以 OpenCode 2.3.2 驗證），**僅支援 OpenCode v2.x.x**（v1 相容已移除）。共 **16 個 Pack**：Default 1、Recommended 5、Optional 10。
+> 狀態：**`v2.6.7`**（以 OpenCode 2.6.7 驗證），**僅支援 OpenCode v2.x.x**（v1 相容已移除）。共 **16 個 Pack**：Default 1、Recommended 5、Optional 10。
 >
 > 本頁面於 2026-12-26 依目前機制重寫；前一版首頁已退役保存於 [`docs/_archive/README-2026-12-26.md`](docs/_archive/README-2026-12-26.md)。
 
@@ -14,7 +14,7 @@
 
 | 機制 | 現況 |
 |---|---|
-| 版本規則 | repo 版號＝該次檢討時基於驗證的 OpenCode 版本；文件／pin 更新不升 OpenCode 版號時維持 `2.3.2` 並以 CHANGELOG `2.3.2-docs-N` 記錄 |
+| 版本規則 | repo 版號＝該次檢討時基於驗證的 OpenCode 版本（目前 `2.6.7`）；文件／pin 更新不升 OpenCode 版號時維持目前版號並以 CHANGELOG `2.6.7-docs-N`（2.3.2 週期為 `2.3.2-docs-N`）記錄 |
 | 原生能力 | 8 個 `skills/` Skill、1 個 `commands/grill-me.md` Command |
 | 分層 | `default`（直接安裝）／`recommended`（列出並確認）／`optional`（列出但不預選）；Extension Packs 不自行建立背景排程，也不在未確認時安裝 Optional |
 | 原生委派 | 使用 OpenCode v2 內建多 Agent 分派（`primary`／`subagent`、`permissions` 的 `subagent` 規則）；已移除重複的 `hybrid-workflow` Pack 與 `/other-working-flow` |
@@ -175,7 +175,7 @@ Linux 桌面（x64、X11／Wayland、glibc）安裝外部 Pack 時的實測摘�
 ### 版號與更新流程
 
 - `manifest/packs.json` 包含 repository 版本、schema 版本、Default Pack 清單，以及各 Pack 的 `id`、`tier`、`kind`、`sourcePath`、`audience`、`sourceRepo`、`release`／`package`、`installMode` 與文件路徑。
-- 新增或修改 Pack 時，同步更新 `manifest/packs.json`、相關 README／compatibility、`CHANGELOG.md`、`handoff.md`；`VERSION` 僅在對齊新的 OpenCode 驗證版本時變更（目前 `2.3.2`）。
+- 新增或修改 Pack 時，同步更新 `manifest/packs.json`、相關 README／compatibility、`CHANGELOG.md`、`handoff.md`；`VERSION` 僅在對齊新的 OpenCode 驗證版本時變更（目前 `2.6.7`）。
 - 外部整合升級前先讀上游 release notes，變更 pin 後重新執行該 Pack 的驗證清單，並把證據記入 `CHANGELOG.md`／`handoff.md`。
 
 ### 原生多 Agent 委派

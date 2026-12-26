@@ -42,7 +42,7 @@
    路由入口；注册档即 hermes 消费层的 discovery。
 4. 同步更新 [`decks/README.md`](./README.md)：消费者导入表新增 hermes 行（載体、位置
    `fii_2026_*/hermes/`）、註冊 section 注明 hermes 側 discovery。
-5. `CHANGELOG.md` 新增 docs 条目（版本仍维持 `2.3.2`，段号递增 `docs-<n>`）。
+5. `CHANGELOG.md` 新增 docs 条目（版本仍维持当前版號、不因 docs 条目升版；当时为 `2.3.2`，段号递增 `docs-<n>`）。
 6. 验证并推送（见下方 checklist）。
 
 ## 补建 hermes 槽 — 情境 B：全新 hermes 版模（新 Deck）

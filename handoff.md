@@ -6,11 +6,17 @@
 
 | 項目 | 值 |
 |---|---|
-| 版本 | `2.3.2`（`VERSION` / `manifest/packs.json`；基於 OpenCode 2.3.2 驗證。上一版 `2.0.16`） |
-| HEAD | `main`（最新變更 `2.3.2-docs-11`：舊首頁退役至 `docs/_archive/README-2026-12-26.md`，依現行機制重寫新 `README.md`；實際 SHA 以 `git log -1` 為準） |
+| 版本 | `2.6.7`（`VERSION` / `manifest/packs.json`；對齊 OpenCode 2.6.7 驗證。上一版 `2.3.2`） |
+| HEAD | `main`（最新變更：版號 `2.3.2` → `2.6.7` 對齊 OpenCode 2.6.7；前一版變更 `2.3.2-docs-11` 舊首頁退役至 `docs/_archive/README-2026-12-26.md`、重寫 `README.md`；實際 SHA 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**——v1 慣例（agent `permission` map、`bash`/`task` action、單數 `command/`、`mcp` 直掛 server 名、`enabled` 欄位）已全部移除 |
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
-| working tree | clean；`main` 三方一致；`v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
+| working tree | clean；`main` 三方一致；`v2.6.7` 發布（tag `v2.6.7`）；前版 `v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
+
+## 2.6.7 變更（2026-12-26）
+
+- 版號 `2.3.2` → **`2.6.7`**：依「版號 = 該次檢討時基於驗證的 OpenCode 版本」規則，對齊 OpenCode 目前最新版本 **2.6.7**（`sst/opencode`／`anomalyco/opencode` GitHub release `v2.6.7`，2026-12-22 發布；2026-12-26 以 API 確認）。同步更新 `VERSION`、`manifest/packs.json`、根 `README.md` 狀態與版號說明、本文件。
+- 本次僅升 repo 版號，**未變更任何 Pack pin 或實作**（`ppt-master v8.2.0`、`archify v3.4.0`、`@playwright/mcp@0.0.88`、`codebase-memory-mcp@0.13.0`、`pwsh7 v7.6.11`、`token-monitor v0.114.0` 維持不變）。此變更為**版號對齊**：未重跑 OpenCode 2.6.7 runtime 驗證（既有詳細驗證證據仍是 OpenCode 2.3.2 主機基線）。前週期 `2.3.2-docs-1`…`2.3.2-docs-11` 保留為歷史紀錄。
+- 已發布 `v2.6.7` release（GitHub 與 Forgejo，notes 取自 CHANGELOG 2.6.7 條目），tag `v2.6.7` 指向版號更新 commit。
 
 ## 2.3.2 變更（2026-11-20 起；最新 2026-12-26）
 
@@ -87,7 +93,7 @@
 
 ## 目錄結構
 
-- `manifest/packs.json` — 套件清單，schemaVersion 1，version 2.3.2
+- `manifest/packs.json` — 套件清單，schemaVersion 1，version 2.6.7
 - `skills/` — OpenCode 原生 Skill：
   `swqa-automation`、`test-failure-triage`、`forgejo-integration`、`github-integration`、`file-toolkit`、`browser-automation`、`lean-code-review`、`local-llm-dispatch-policy`
 - `commands/` — Custom Commands：`grill-me.md`（default）
@@ -97,7 +103,7 @@
 - `docs/_archive/README-2026-12-26.md` — 退役的舊版 repo 首頁（目前首頁為根目錄 `README.md`）
 - `UPSTREAM.md` — 上游來源與刪減原則（lazy-packs、andrej-karpathy-skills、ponytail、mattpocock/skills、obra/superpowers）
 
-## 最近變更（0.2.6 → 2.0.16；2.3.2 見上節）
+## 最近變更（0.2.6 → 2.0.16；2.6.7／2.3.2 見上節）
 
 1. **2.0.16（9/23）**：`token-monitor` pin 由 `v0.60.0` 升為 **`v0.61.0`**（依 Update Policy 於 Ubuntu desktop 重新驗證：AppImage sha512 相符、FUSE 直接啟動、視窗 `340x650`、引擎 OpenCode messages 651、anchor today 38.2M／$0.6201；Windows 端 `v0.61.0` 尚未重新驗證，仍沿用 `v0.60.0` 證據）。同步更新 `packs/token-monitor/README.md`（Release 與下載版本）、`compatibility.md`（Release、Verification Status、Ubuntu `v0.61.0` 證據段、Linux Notes 檔名）、README pin 表與本文件。版號 `2.0.15` → `2.0.16`。
 2. **2.0.15（9/23）**：`pwsh7` 由「可選便利」改為 Windows 主機的**強制替代**——Windows 10 內建只有 5.1，必須以 pack 的 7.4.6 取代；Windows 11 內建同樣只有 5.1，若 `pwsh` 不存在或版本低於 pack 提供版本（7.4.6）亦必須取代（`packs/pwsh7/README.md` 新增 Mandate 段：需求表、禁止寫法、`7.4.6 / utf-8` 驗證指令、例外須先取得同意）。新增 `packs/pwsh7/templates/global-AGENTS.md`：可直接複製到 `%USERPROFILE%\.config\opencode\AGENTS.md` 的全域規則（明訂適用所有 session 與 repo、與專案層衝突時以全域為準），並在 pack README 檔案表、Notes 與 README 外部整合段引用。manifest `pwsh7` description 同步改為強制語意；版號 `2.0.14` → `2.0.15`。動機實例：Windows PowerShell 5.1（zh-TW Big5）無法解析「UTF-8 無 BOM + 中文」的 `.ps1`（`ParserError: The string is missing the terminator`），pwsh7 執行同檔正常。同次亦註冊 `token-monitor` 為新的 `external-tool` pack（pin `Javis603/token-monitor@v0.60.0`）：Token Monitor 是第三方 Electron 桌面 widget，只讀取本機用量資料檔、不設定 OpenCode，因此與已移除的 `token-usage`（TokenScope，僅 OpenCode v1）不同，不受 v1／v2 差異影響；`packs/token-monitor/README.md` 收錄 Windows 10/11 完整部署流程（前置條件、安裝路徑、驗證、解除安裝），`packs/token-monitor/compatibility.md` 收錄實測矩陣與原始證據。實測平台為 Windows 10 IoT Enterprise LTSC 2021（19044 / 21H2，**無 WSL**），portable、NSIS 安裝版與 headless agent 三條路徑皆通過；**Ubuntu desktop（x64, X11, glibc）亦已完成驗證**（AppImage 以 `--appimage-extract` 啟動、widget 視窗 `340x650`、OpenCode messages 非零、WSL 正確回報不存在），`packs/token-monitor/compatibility.md`、`packs/token-monitor/README.md`（新增 Linux 前置條件與安裝段）與本文件已同步。README 的 Pack 表同步改為 15 個（Default 1／Recommended 5／Optional 9）。

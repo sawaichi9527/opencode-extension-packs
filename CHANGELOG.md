@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.7 — Version aligned with OpenCode 2.6.7
+
+- Bumped the repository version from `2.3.2` to **`2.6.7`**, aligning the repo version with the current OpenCode release (`sst/opencode` / `anomalyco/opencode` release `v2.6.7`, published 2026-12-22; checked via GitHub Releases on 2026-12-26). Updated `VERSION`, `manifest/packs.json`, the root `README.md` status/version notes, and `handoff.md`.
+- This bump is a **version alignment only**: no OpenCode 2.6.7 runtime re-validation was performed in this change (the existing detailed validation evidence remains from the 2.3.2 host baseline), and no pack pins or pack implementations changed: `ppt-master` `v8.2.0`, `archify` `v3.4.0`, `@playwright/mcp@0.0.88`, `codebase-memory-mcp@0.13.0`, `pwsh7` `v7.6.11` LTS (official MSI + wrapper `pwsh7-wrapper-v1`, semi-manual), `token-monitor` `v0.114.0` (fully manual). The `2.3.2-docs-1`…`2.3.2-docs-11` entries below are retained as history for the previous version cycle.
+- Published release `v2.6.7` on GitHub and Forgejo (notes from this entry); tag `v2.6.7` points at the version-bump commit.
+
 ## 2.3.2-docs-11 — Retire old homepage README; rebuild homepage for current mechanisms
 
 - Moved the previous repository homepage `README.md` to `docs/_archive/README-2026-12-26.md` (git mv, history preserved) and wrote a new `README.md` from the current mechanism state rather than editing the old text.
