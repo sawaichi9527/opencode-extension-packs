@@ -77,7 +77,7 @@ responses are not stored, and local inference is priced at `$0`.
 | Python | Not required | Not required |
 | WSL | **Not required** | Not required |
 | winget / Microsoft Store | Not required | Not required |
-| PowerShell | Only for the commands in this document; on Windows hosts use the `pwsh7` pack, never the built-in 5.1 | Same |
+| PowerShell | Only for the commands in this document; on Windows hosts use PowerShell 7.6.11 (official MSI) via the `pwsh7` pack, never the built-in 5.1 (native 5.1 only as a consented exception when PowerShell 7 cannot execute) | Same |
 
 The VC++ 2015-2022 x64 Redistributable is the only hard prerequisite of the GUI install. Electron
 itself statically links the C runtime — `Token Monitor.exe`, `ffmpeg.dll`, `libGLESv2.dll`, and

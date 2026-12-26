@@ -1,18 +1,20 @@
 # handoff.md — OpenCode Extension Packs
 
-> 供接手 Session 閱讀的現況摘要。更新時間：2026-11-20
+> 供接手 Session 閱讀的現況摘要。更新時間：2026-12-26
 
 ## 目前狀態
 
 | 項目 | 值 |
 |---|---|
 | 版本 | `2.3.2`（`VERSION` / `manifest/packs.json`；基於 OpenCode 2.3.2 驗證。上一版 `2.0.16`） |
-| HEAD | `main`（2.3.2-docs：MCP pin 刷新、pwsh7 升 7.4.22；2.3.2：版號對齊 OpenCode 2.3.2、`archify` `v3.2.0`、`ppt-master` `v6.10.0`；實際 SHA 以 `git log -1` 為準） |
+| HEAD | `main`（最新變更 `2.3.2-docs-9`：pwsh7 退役自託管 PowerShell 打包、改指官方 7.6.11 MSI、wrapper 重建發 `pwsh7-wrapper-v1`；實際 SHA 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**——v1 慣例（agent `permission` map、`bash`/`task` action、單數 `command/`、`mcp` 直掛 server 名、`enabled` 欄位）已全部移除 |
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
-| working tree | clean；`main` 三方一致；`v2.3.2` 發布於 `ab6166e`，`pwsh7-v7.4.22` 發布於 `1c875b0` |
+| working tree | clean；`main` 三方一致；`v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
 
-## 2.3.2 變更（2026-11-20）
+## 2.3.2 變更（2026-11-20 起；最新 2026-12-26）
+
+- `2.3.2-docs-9`（2026-12-26）：**pwsh7 退役自託管 PowerShell 打包**。`packs/pwsh7/README.md`、根 README、manifest、`templates/global-AGENTS.md` 改指[官方 PowerShell releases](https://github.com/PowerShell/PowerShell/releases) 與手動安裝 **`PowerShell-7.6.11-win-x64.msi`**（7.6 LTS，118,083,584 bytes，SHA-256 `630c66f5…9db87`；上游 v7.6.11 發布日 2026-12-08，支援至 2028-11-14）。GitHub `latest` 指向無 MSI 的 `v7.7.1`，文件明講不要下載它。manifest 加 `sourceRepo` + `release: v7.6.11`。強制規則保留（Windows 10/11 內建 5.1 不得使用），**例外條款**同步到 repo 模板與主機全域 `AGENTS.md`：僅當 PowerShell 7 無法執行、只能用原生 5.1 時，先說明原因與影響並取得同意才可例外，不得默默退回。**實測**：MSI 7.6.11 在 zh-TW Big5 主控台（`chcp 950`）以 `-NoProfile` 啟動，`[Console]::OutputEncoding` 仍為 `950 / big5`；有手動 profile 才 `65001 / utf-8` → 仍保留 wrapper（未來版本若無 profile 即原生 UTF-8 才退役並回寫 repo）。wrapper 重建（5,632 bytes，SHA-256 `53B7E50F…4B97`），解析順序改為 `%ProgramFiles%\PowerShell\7\pwsh.exe` → PATH `pwsh`，移除 portable `%USERPROFILE%\.config\opencode\pwsh7` 路徑；`shell-utf8.cmd` 同步。驗證全數通過後才發佈 wrapper-only release **`pwsh7-wrapper-v1`**（`pwsh-utf8-wrapper.exe` + `.sha256`，GitHub 與 Forgejo）。舊 release 資產（`pwsh7-v7.4.6`／`7.4.22`／`7.6.10`，各 5 資產）與 tag 從兩邊 remote 刪除。主機端：移除使用者 PATH 的 portable 目錄、刪除 `%USERPROFILE%\.config\opencode\pwsh7`、替換 `pwsh-utf8-wrapper.exe`、更新全域 `AGENTS.md`。版號維持 `2.3.2`。
 
 - 版號 `2.0.16` → **`2.3.2`**：依「版號 = 該次檢討時基於驗證的 OpenCode 版本」規則，對齊目前主機的 OpenCode 桌面版 2.3.2（CLI `2.3.2-x64`）。同步更新 `VERSION`、`manifest/packs.json`、README 狀態列、本文件。
 - `archify` pin `v2.16.0` → **`v3.2.0`**（`archify.zip`，SHA-256 `70e2102…384f5`）。跨 major：3.0 重做 viewer、加入 Lifecycle v2 與交付前驗證，**移除 guided/story 視圖與一般分享卡匯出**（schema-v1 輸入仍支援）；3.1 新增 ERD／Class／Tree／Timeline／Waterfall（合計 10 種）並預設開啟 Live motion；3.2 新增一頁式 explainer。`packs/archify/README.md` 已補「Upgrading From 2.x」與 `doctor`／`demo`／`check` 驗證流程，`compatibility.md` 補升級注意與檢查項。
@@ -107,13 +109,15 @@
 - `archify` → `tt-a1i/archify@v3.2.0`
 - `playwright-mcp` → microsoft/playwright-mcp，`@playwright/mcp@0.0.86`
 - `codebase-memory-mcp` → DeusData/codebase-memory-mcp，`codebase-memory-mcp@0.12.1`
-- `pwsh7` → PowerShell 7.6.10 LTS（packaged release 綁定；支援至 2028-11-14；下一個 LTS 出現時啟動升級評估）
+- `pwsh7` → **官方 PowerShell 7.6.11 LTS**（[上游 releases](https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11) 的 `PowerShell-7.6.11-win-x64.msi`，手動安裝；支援至 2028-11-14；下一個 LTS 出現時啟動升級評估；本 repo 不再託管 PowerShell 安裝檔，只保留 wrapper release `pwsh7-wrapper-v1`）
 - `token-monitor` → `Javis603/token-monitor@v0.94.0`（`external-tool`；pin 於 2026-11-20 更新並由維護者手動驗證，未留存雜湊／截圖；既有完整證據為 `v0.60.0`／`v0.61.0`：Ubuntu desktop（x64, X11, glibc）與 Ubuntu 26.04.1（Wayland, AppImageLauncher）、Windows 10 IoT Enterprise LTSC 2021 已於 2026-09-23 由 App 內建 updater 更新至 `v0.61.0`）
 - （已移除）`token-usage` → 原 `ramtinJ95/opencode-tokenscope@1.8.1`，2.0.12 移除（僅適用 OpenCode v1）
 
 ## 發布與驗證
 
-- `release/pwsh7-v7.4.6` 已更新：單一 fix 版 `pwsh-utf8-wrapper.exe`（5,120 bytes，SHA256 `906AA017CDE4F36DB2BC5D3C38C976E76035E0E40703DB30D81F4F5F7F9FB8F0`，見 `packs/pwsh7/README.md`）。
+- **2026-12-26 退役**：`pwsh7-v7.4.6`、`pwsh7-v7.4.22`、`pwsh7-v7.6.10` 三個自託管 release 的全部資產與 release record、tag 已從 GitHub 與 Forgejo 兩邊刪除（不再提供 `pwsh7-*-win-x64.zip`、`.sha256`、`.md5`、`.txt`、舊 wrapper exe；下方 2026-09～11 的發布記錄僅保留為歷史）。
+- **`pwsh7-wrapper-v1` 已於 2026-12-26 發布**：GitHub 與 Forgejo 皆有此 release（tag `pwsh7-wrapper-v1`），僅含 `pwsh-utf8-wrapper.exe`（5,632 bytes，SHA-256 `53B7E50FD5B0CA017006F47AEB6A271211ABAED842734C8627991AF412894B97`）與 `.sha256`；發布前已完成 UTF-8／CJK 輸出、引號與反斜線參數保真、exit code、PATH 回退、缺 pwsh 錯誤、OpenCode shell 驗證。
+- （歷史）`pwsh7-v7.4.6` 已更新：單一 fix 版 `pwsh-utf8-wrapper.exe`（5,120 bytes，SHA256 `906AA017CDE4F36DB2BC5D3C38C976E76035E0E40703DB30D81F4F5F7F9FB8F0`，見 `packs/pwsh7/README.md`）。
 - **`release/pwsh7-v7.4.6` 已於 2026-09-24 同步到 Forgejo**：GitHub 與 Forgejo 皆有此 release，name／body 與 5 個資產（`pwsh-utf8-wrapper.exe` 5,120、`pwsh7-7.4.6-win-x64.zip` 111,172,647、`.md5` 59、`.sha256` 91、`.txt` 348 bytes）逐項相同；tag `pwsh7-v7.4.6` → `a39efd6` 兩邊一致。上傳前已驗證來源資產雜湊（zip SHA256 `44D6870B9FBC5376A7E541E4B2268AC97A9C7ABE438B91F5B3102452413A3713`、MD5 `A618D8B18F4B09AA5A317E4CA96B8133`）。此 release 的下載連結在 `packs/pwsh7/README.md` 中仍指 GitHub，Forgejo 為鏡像。同次亦修正該 release 的 body：原文有 **3 處字面 `` `n ``**（原意為換行；GitHub 原文即如此），已於 **GitHub 與 Forgejo 兩邊同時**改為真正的換行（body `823` → `820` bytes，兩邊仍逐字元相同）。
 - `pwsh7-v7.6.10` 已於 2026-11-20 發布：GitHub 與 Forgejo 皆有此 release，tag `pwsh7-v7.6.10` → `c74d90e`；兩邊各 5 個資產（`pwsh7-7.6.10-win-x64.zip` 109,626,781、`pwsh-utf8-wrapper.exe` 5,120、`.md5` 58、`.sha256` 90、`.txt` 462 bytes）。
 - `pwsh7-v7.4.22` 已於 2026-11-20 發布：GitHub 與 Forgejo 皆有此 release，tag `pwsh7-v7.4.22` → `1c875b0`；兩邊各 5 個資產（`pwsh7-7.4.22-win-x64.zip` 115,207,909、`pwsh-utf8-wrapper.exe` 5,120、`.md5` 58、`.sha256` 90、`.txt` 462 bytes）。
@@ -189,7 +193,7 @@
 
 ## 待辦 / 注意事項
 
-- **PowerShell LTS 升級追蹤**：目前 pin 為 **7.6.10 LTS**（支援至 2028-11-14）。下一個 LTS 線發布時啟動升級評估；最遲於 2028-08 中旬（EOL 前 90 天）開始換裝，流程見 `packs/pwsh7/README.md` 的「LTS upgrade policy」。STS（7.7、7.9…）僅在必要修補或功能缺失時採用，並在 CHANGELOG 記錄理由。
+- **PowerShell LTS 升級追蹤**：目前 pin 為 **7.6.11 LTS**（支援至 2028-11-14；官方 win-x64 MSI 手動安裝，本 repo 不再打包 PowerShell）。下一個 LTS 線發布時啟動升級評估；最遲於 2028-08 中旬（EOL 前 90 天）開始換裝，流程見 `packs/pwsh7/README.md` 的「LTS upgrade policy」。STS（7.7、7.9…）僅在必要修補或功能缺失時採用，並在 CHANGELOG 記錄理由；`7.7.1` 無 MSI，目前不採用。
 
 - **`token-monitor` 已完成 Windows 與 Ubuntu desktop 雙平台驗證**：Windows 10 IoT Enterprise LTSC 2021（無 WSL）通過 portable／NSIS／headless；Ubuntu desktop（x64, X11, glibc）通過 AppImage（`--appimage-extract` 啟動、widget 視窗、OpenCode messages 非零、WSL 回報不存在）。另於 **Ubuntu 26.04.1（GNOME Wayland）以 AppImageLauncher 3.0.0-beta-2 + `libfuse2t64`** 驗證 FUSE 路線（內建更新器可用；dock 圖示立即、grid 需 relogin）。`packs/token-monitor/compatibility.md`（Verification Status 與證據）、`packs/token-monitor/README.md`（Linux 前置條件與安裝段）與本文件 Pin 備註均已更新。macOS 仍為 upstream 支援、未由團隊驗證。
 - **2026-09-24 追加團隊回報**：另一台 **Windows 10 Enterprise LTSC 1809（build `17763.9245`）** 以 GitHub Releases 的 **portable `.exe` 免安裝**執行，結果正常；另一台 **Ubuntu 26.04.1 LTS** 以相同 AppImageLauncher 路線可下載並執行 AppImage，該機同時是 **LM Studio** 推論後端——**必須在 LM Studio 開啟 server logging**，否則 `~/.lmstudio/server-logs/` 無內容可解析、Token Monitor 看不到該工具用量。此兩筆為團隊回報（未記錄 app 版本、未取完整證據），已寫入 `packs/token-monitor/compatibility.md`（Verification Status 的 LTSC 1809 列、Wayland 列的兩台機器註記、〈Additional team-reported confirmations〉）與 `packs/token-monitor/README.md`（新增〈Verified Platforms〉與〈Tool-specific prerequisites〉）。

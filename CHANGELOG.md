@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.2-docs-9 — pwsh7 retires self-hosted PowerShell packages; installs upstream 7.6.11 MSI
+
+- **Retired the self-hosted PowerShell downloads in this repo.** `packs/pwsh7/README.md`, the root README, the manifest and `packs/pwsh7/templates/global-AGENTS.md` now point Windows 10/11 users to the official [PowerShell/PowerShell releases](https://github.com/PowerShell/PowerShell/releases) and a **manual install of `PowerShell-7.6.11-win-x64.msi`** (118,083,584 bytes, SHA-256 `630c66f5d33cc658b30a3d1df597da9a02324a8704f4a912d20a99a09ab9db87`; verify against upstream `hashes.sha256`). The repo no longer packages or re-hosts any PowerShell archive; the old `pwsh7-v7.4.6` / `pwsh7-v7.4.22` / `pwsh7-v7.6.10` releases and tags were deleted on GitHub and Forgejo to reclaim space.
+- **Pinned `v7.6.11`** (7.6 LTS servicing release, published 2026-12-08, supported until **2028-11-14**). GitHub's `latest` badge points at **`v7.7.1`**, which ships zip only and **no MSI**, so the docs explicitly tell users not to pick it. `manifest/packs.json` gains `sourceRepo` + `release: "v7.6.11"`.
+- **Mandate kept, exception clarified.** Windows 10/11 built-in PowerShell 5.1 must not be used; official PowerShell 7.6.11 replaces it. Native 5.1 is allowed only when PowerShell 7 cannot execute and only native 5.1 can handle the task — explain the reason and impact first and get user consent, never silently fall back. The wording is synced into `packs/pwsh7/templates/global-AGENTS.md` and the host's global `AGENTS.md` (feedback back into the repo).
+- **UTF-8 wrapper kept and rebuilt.** Measured on MSI-installed 7.6.11 in a zh-TW Big5 console (`chcp 950`): `pwsh -NoProfile` reports `[Console]::OutputEncoding` = `950 / big5`; only a manually created profile yields `65001 / utf-8`. So 7.6.11 still needs the wrapper (retire it only if a future release is natively UTF-8 without a profile, and record that finding in the repo). `pwsh-utf8-wrapper.cs` / `shell-utf8.cmd` now resolve the official MSI default path `%ProgramFiles%\PowerShell\7\pwsh.exe` first, then `pwsh` on PATH; the portable `%USERPROFILE%\.config\opencode\pwsh7` lookup is removed. New wrapper: 5,632 bytes, SHA-256 `53B7E50FD5B0CA017006F47AEB6A271211ABAED842734C8627991AF412894B97`, published only after validation as the wrapper-only release **`pwsh7-wrapper-v1`** (GitHub + Forgejo) with `pwsh-utf8-wrapper.exe` + `.sha256`.
+- **Host cleanup:** removed the portable 7.6.10 directory (`%USERPROFILE%\.config\opencode\pwsh7`) and its PATH entry, replaced the wrapper exe, and updated the global `AGENTS.md` so default invocation resolves to PowerShell 7.6.11; `opencode.jsonc`'s `shell` stays on the wrapper.
+- Version stays **`2.3.2`** (OpenCode release unchanged; tooling/docs change only).
+
 ## 2.3.2-docs-8 — Hermes slot guide for future hermes-agent / ppt-master templates
 
 - Added `packs/ppt-master/decks/HERMES_SLOT_GUIDE.md`, a standalone instruction doc for a

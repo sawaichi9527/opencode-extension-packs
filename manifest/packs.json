@@ -86,13 +86,15 @@
     },
     {
       "id": "pwsh7",
-      "name": "PowerShell 7.6.10 LTS (UTF-8) for Windows",
+      "name": "PowerShell 7.6.11 LTS (official MSI) + UTF-8 wrapper for Windows",
       "tier": "optional",
       "kind": "tooling",
       "sourcePath": "packs/pwsh7",
       "documentation": "packs/pwsh7/README.md",
+      "sourceRepo": "https://github.com/PowerShell/PowerShell",
+      "release": "v7.6.11",
       "audience": ["windows", "environment"],
-      "description": "Mandatory on Windows 10/11 opencode hosts: replace built-in PowerShell 5.1 with the packaged PowerShell 7.6.10 LTS + pwsh-utf8-wrapper.exe shell (also when an existing pwsh is older than 7.6.10)."
+      "description": "Mandatory on Windows 10/11 opencode hosts: install official PowerShell 7.6.11 LTS from upstream (PowerShell-7.6.11-win-x64.msi, manual install; 7.7.1 has no MSI) to replace built-in PowerShell 5.1. This repo publishes only the small UTF-8 wrapper (pwsh7-wrapper-v1), no PowerShell packages. Native 5.1 is allowed only as a consented exception when PowerShell 7 cannot execute."
     },
     {
       "id": "linux-flatpak-deploy",
