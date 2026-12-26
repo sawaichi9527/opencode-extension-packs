@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.6.7-docs — Align native skill/command docs with OpenCode v2.6.7 Skills/Commands/Agents guidance
+
+- Audited the 8 native Extension Packs skills, `/grill-me` command, locally installed copies (`~/.config/opencode/skills/*`, `~/.config/opencode/commands/grill-me.md`) and repository guidance against OpenCode v2.6.7 docs (Skills, Commands, Permissions, Agents, Instructions, Config) and the host's `opencode-cli.exe` v2.6.7.
+- `README.md`: Skill discovery now lists all v2 sources — native `~/.config/opencode/skills/` and project `.opencode/skills/`, compatibility `.agents/skills/` and `.claude/skills/` (global + project), project directories searched from cwd upward to the filesystem root; noted flat `<source>/<name>.md` skills, `opencode.jsonc` `skills` array (relative/`~/`/absolute/HTTP catalog URLs), precedence order (built-in → `.claude/skills` → `.agents/skills` → global native → project `.opencode/skills` → `skills` config), path-derived Skill IDs, and `OPENCODE_DISABLE_CLAUDE_CODE=1`. Multi-agent section now shows the preferred `agent`／`subagent` command fields and labels `subtask` as a legacy alias.
+- `skills/local-llm-dispatch-policy/SKILL.md`: wording updated from `command subtask` to `command subagent` (`subtask` legacy alias) so it matches v2.6.7 Commands/Agents docs; all 8 native skills already have valid `name` + `description` frontmatter, path-derived directory IDs, and no stale platform mechanisms (two carry the accepted-but-uninterpreted `license: MIT` portability field).
+- `/grill-me` command (`commands/grill-me.md`): verified as v2.6.7-compliant — frontmatter `description` + `agent: plan`, `$ARGUMENTS` usage, no deprecated `subtask`/`template` frontmatter; unchanged.
+- `docs/PACK-GUIDE.md`: rule 1 clarifies folder-name = frontmatter `name` is a repo convention; OpenCode v2 derives Skill IDs from paths and does not enforce name/directory equality.
+- `packs/archify/README.md` and `packs/ppt-master/decks/README.md`: added the compatibility `~/.claude/skills/<skill>` path alongside native/`.agents` install paths.
+- Local sync/verification: refreshed the locally installed `~/.config/opencode/skills/local-llm-dispatch-policy/SKILL.md`; verified all 8 installed extension skills and `~/.config/opencode/commands/grill-me.md` are byte-identical to the repo after sync; README relative links still resolve (0 missing). Docs-only alignment; repo version stays `2.6.7`.
+
 ## 2.6.7 — Version aligned with OpenCode 2.6.7
 
 - Bumped the repository version from `2.3.2` to **`2.6.7`**, aligning the repo version with the current OpenCode release (`sst/opencode` / `anomalyco/opencode` release `v2.6.7`, published 2026-12-22; checked via GitHub Releases on 2026-12-26). Updated `VERSION`, `manifest/packs.json`, the root `README.md` status/version notes, and `handoff.md`.

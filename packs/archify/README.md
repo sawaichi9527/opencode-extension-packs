@@ -27,7 +27,8 @@ npx skills add tt-a1i/archify -g -a opencode --copy -y
 ```
 
 Or download `archify.zip` from the upstream `v3.4.0` release and copy its `archify/` folder to
-the global skill directory (`~/.config/opencode/skills/archify` or `~/.agents/skills/archify`).
+the global skill directory (`~/.config/opencode/skills/archify`, `~/.agents/skills/archify`, or
+the compatibility `~/.claude/skills/archify`).
 
 Verify the installation with the packaged CLI:
 

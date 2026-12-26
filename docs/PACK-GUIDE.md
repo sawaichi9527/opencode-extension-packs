@@ -10,7 +10,7 @@ skills/<pack-name>/SKILL.md
 
 並遵守：
 
-1. 資料夾名稱與 frontmatter `name` 完全一致。
+1. 資料夾名稱與 frontmatter `name` 完全一致（repo 慣例；OpenCode v2 以路徑推導 Skill ID、`name` 僅為顯示名稱，平台不強制一致）。
 2. `description` 同時說明用途與觸發情境。
 3. 說明會新增、修改或執行什麼。
 4. 需要外部帳號、Token、MCP 或付費服務時明確標示。

@@ -13,7 +13,7 @@ description: 規範本地 LLM provider（prefill 慢、TTFT 慢、無併發）�
 - **b**：Orchestrator ＋ heavy-Builder，重型子任務派遣到另一台本地算力。
 - **c1／c2**：b 連續失敗後的升級，依 **Orchestrator 的算力位置** 分支。
 
-不適用一般雲端多 agent 規劃，也不重新定義 OpenCode v2 原生 subagent tool、`permissions` 或 command `subtask`；本 Skill 只在原生機制之上補「本地算力才需要的派遣與升級規則」。
+不適用一般雲端多 agent 規劃，也不重新定義 OpenCode v2 原生 subagent tool、`permissions` 或 command `subagent`（`subtask` 為 legacy alias）；本 Skill 只在原生機制之上補「本地算力才需要的派遣與升級規則」。
 
 角色（角色與算力位置無關；導入時把實際 provider/model 對應到角色）：
 

@@ -7,7 +7,7 @@
 | 項目 | 值 |
 |---|---|
 | 版本 | `2.6.7`（`VERSION` / `manifest/packs.json`；對齊 OpenCode 2.6.7 驗證。上一版 `2.3.2`） |
-| HEAD | `main`（最新變更：版號 `2.3.2` → `2.6.7` 對齊 OpenCode 2.6.7；前一版變更 `2.3.2-docs-11` 舊首頁退役至 `docs/_archive/README-2026-12-26.md`、重寫 `README.md`；實際 SHA 以 `git log -1` 為準） |
+| HEAD | `main`（最新變更 `2.6.7-docs`：原生 Skills／`/grill-me`／README 對齊 OpenCode v2.6.7 Skills／Commands／Agents 指南；前一版版號對齊 `2.6.7`；實際 SHA 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**——v1 慣例（agent `permission` map、`bash`/`task` action、單數 `command/`、`mcp` 直掛 server 名、`enabled` 欄位）已全部移除 |
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
 | working tree | clean；`main` 三方一致；`v2.6.7` 發布（tag `v2.6.7`）；前版 `v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
@@ -17,6 +17,7 @@
 - 版號 `2.3.2` → **`2.6.7`**：依「版號 = 該次檢討時基於驗證的 OpenCode 版本」規則，對齊 OpenCode 目前最新版本 **2.6.7**（`sst/opencode`／`anomalyco/opencode` GitHub release `v2.6.7`，2026-12-22 發布；2026-12-26 以 API 確認）。同步更新 `VERSION`、`manifest/packs.json`、根 `README.md` 狀態與版號說明、本文件。
 - 本次僅升 repo 版號，**未變更任何 Pack pin 或實作**（`ppt-master v8.2.0`、`archify v3.4.0`、`@playwright/mcp@0.0.88`、`codebase-memory-mcp@0.13.0`、`pwsh7 v7.6.11`、`token-monitor v0.114.0` 維持不變）。此變更為**版號對齊**：未重跑 OpenCode 2.6.7 runtime 驗證（既有詳細驗證證據仍是 OpenCode 2.3.2 主機基線）。前週期 `2.3.2-docs-1`…`2.3.2-docs-11` 保留為歷史紀錄。
 - 已發布 `v2.6.7` release（GitHub 與 Forgejo，notes 取自 CHANGELOG 2.6.7 條目），tag `v2.6.7` 指向版號更新 commit。
+- `2.6.7-docs`（same-version docs follow-up）：對照 OpenCode v2.6.7 官方 Skills／Commands／Permissions／Agents／Instructions／Config 指南與主機 `opencode-cli.exe 2.6.7`，檢視原生 8 個 Skills、`/grill-me`、本地安裝副本與文件。修正：README Skill discovery 補 `.claude/skills`（全域與專案）、cwd→root 搜尋、平面 `.md`、`skills` 設定陣列／catalog、precedence、`OPENCODE_DISABLE_CLAUDE_CODE=1`；README 多 Agent 段與 `local-llm-dispatch-policy` 改為 `subagent`（`subtask` 僅 legacy alias）；`PACK-GUIDE` 註明資料夾與 `name` 一致為 repo 慣例（v2 以路徑推導 ID）；`packs/archify`／`packs/ppt-master/decks` 文件補 `.claude/skills` 相容路徑。8 個原生 Skill frontmatter（`name`+`description`、目錄 ID 一致）與 `/grill-me`（`description`+`agent: plan`）均符合 v2.6.7，無需其他變更。已同步本機 `~/.config/opencode/skills/local-llm-dispatch-policy/SKILL.md`，並確認 8 個已安裝 extension skills 與 `grill-me.md` 與 repo 逐檔一致；README 相對連結 0 missing。版號維持 `2.6.7`。
 
 ## 2.3.2 變更（2026-11-20 起；最新 2026-12-26）
 

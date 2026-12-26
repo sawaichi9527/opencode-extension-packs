@@ -112,16 +112,18 @@ npx skills add `
   -g -a opencode --copy -y
 ```
 
-也可手動複製到全域或專案目錄。OpenCode v2 會自動搜尋：
+也可手動複製到全域或專案目錄。OpenCode v2 會自動搜尋（專案目錄由目前工作目錄往上逐層搜尋到檔案系統根）：
 
 ```text
 ~/.config/opencode/skills/       # 全域（原生）
 ~/.agents/skills/                # 全域（相容；npx skills add -g 的實際落點）
-<project>/.opencode/skills/      # 單一專案
-<project>/.agents/skills/        # 單一專案（相容）
+~/.claude/skills/                # 全域（相容；可由 OPENCODE_DISABLE_CLAUDE_CODE=1 停用）
+<project>/.opencode/skills/      # 專案（原生；由遠到近逐層）
+<project>/.agents/skills/        # 專案（相容）
+<project>/.claude/skills/        # 專案（相容）
 ```
 
-`npx skills add -g -a opencode` 實際安裝到 **`~/.agents/skills/`**，與手動複製到 **`~/.config/opencode/skills/`** 都會被載入；同名 Skill 以後註冊者為準，請避免兩處同名。外部 Skill（PPT Master、Archify）依各自 Pack 文件安裝（`npx skills add <upstream>` 或官方 release archive），並保留 `templates/local/` 等個人層。
+`npx skills add -g -a opencode` 實際安裝到 **`~/.agents/skills/`**，與手動複製到 **`~/.config/opencode/skills/`** 都會被載入。Skill 也可是平面 `<source>/<name>.md`，或以 `opencode.jsonc` 的 `skills` 陣列加入相對路徑／`~/`／絕對路徑／HTTP catalog。優先序（低→高）：內建 → `.claude/skills` → `.agents/skills` → `~/.config/opencode/skills/` → 專案 `.opencode/skills/` → 設定 `skills` 陣列；同名 Skill ID（由路徑推導）以後註冊者為準，請避免兩處同名。外部 Skill（PPT Master、Archify）依各自 Pack 文件安裝（`npx skills add <upstream>` 或官方 release archive），並保留 `templates/local/` 等個人層。
 
 ### 安裝 Command（`/grill-me`）
 
@@ -180,7 +182,7 @@ Linux 桌面（x64、X11／Wayland、glibc）安裝外部 Pack 時的實測摘�
 
 ### 原生多 Agent 委派
 
-OpenCode v2 已內建多 Agent 分派：`primary`／`subagent` agent（`.opencode/agents/*.md` 或 `~/.config/opencode/agents/`），由 primary 依 `description` 自動呼叫或由使用者 `@` 指名，並以 `permissions` 清單的 `subagent` 規則控制（v1 的 `permission` map 與 `task` action 已移除）。Command 也可以 `agent`／`subtask` 觸發。若想保留「委派前確認」行為，可設定：
+OpenCode v2 已內建多 Agent 分派：`primary`／`subagent` agent（`.opencode/agents/*.md` 或 `~/.config/opencode/agents/`），由 primary 依 `description` 自動呼叫或由使用者 `@` 指名，並以 `permissions` 清單的 `subagent` 規則控制（v1 的 `permission` map 與 `task` action 已移除）。Command 也可以 `agent`／`subagent` 觸發（`subtask` 僅為 legacy alias）。若想保留「委派前確認」行為，可設定：
 
 ```jsonc
 {

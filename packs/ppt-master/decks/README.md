@@ -104,7 +104,8 @@ cp ./decks/decks_index.json "$decks/"
 > v8.2.0 仍維持此合併行為；更新 Skill 目錄時請保留 `templates/local/`（團隊 FII Deck 所在）。
 
 > 路徑提醒：已安裝的 Skill 可能在原生 `~/.config/opencode/skills/ppt-master/`，或相容
-> `~/.agents/skills/ppt-master/`（`npx skills add -g -a opencode` 的實際落點）。上例使用原生路徑，
+> `~/.agents/skills/ppt-master/`（`npx skills add -g -a opencode` 的實際落點）或
+> `~/.claude/skills/ppt-master/`。上例使用原生路徑，
 > 若是用 `npx skills add` 安裝，請把 `decks` 變數改為 `"$HOME/.agents/skills/ppt-master/templates/decks"`。
 
 ### dsh / dsh-ppt-master-wrapper 導入
