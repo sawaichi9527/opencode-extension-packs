@@ -7,13 +7,14 @@
 | 項目 | 值 |
 |---|---|
 | 版本 | `2.3.2`（`VERSION` / `manifest/packs.json`；基於 OpenCode 2.3.2 驗證。上一版 `2.0.16`） |
-| HEAD | `main`（最新變更 `2.3.2-docs-10`：外部／Optional pin 更新至 PPT Master v8.2.0、Archify v3.4.0、Playwright MCP 0.0.88、Codebase Memory MCP 0.13.0、Token Monitor v0.114.0；新增 installMode 標記；實際 SHA 以 `git log -1` 為準） |
+| HEAD | `main`（最新變更 `2.3.2-docs-11`：舊首頁退役至 `docs/_archive/README-2026-12-26.md`，依現行機制重寫新 `README.md`；實際 SHA 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**——v1 慣例（agent `permission` map、`bash`/`task` action、單數 `command/`、`mcp` 直掛 server 名、`enabled` 欄位）已全部移除 |
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
 | working tree | clean；`main` 三方一致；`v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
 
 ## 2.3.2 變更（2026-11-20 起；最新 2026-12-26）
 
+- `2.3.2-docs-11`（2026-12-26）：**首頁 README 退役與重寫**。舊 `README.md` 以 `git mv` 移至 `docs/_archive/README-2026-12-26.md` 保存；新 `README.md` 依現行機制重建（狀態與版本、機制總覽表、目錄結構含 `docs/_archive/`、16 個 Pack 清單、External Packs pins 與 `installMode` 標記、完整安裝指南含 Skill 搜尋路徑與 `/grill-me` 全域／專案安裝、Ubuntu desktop 注意事項並保留 `linux-flatpak-deploy` 連結所用錨點、更新檢查、版號與維護流程、v2 原生委派、Essential Core 關係、相關文件與授權）。版號維持 `2.3.2`。
 - `2.3.2-docs-10`（2026-12-26）：**外部／Optional pack 更新（本機驗證後回寫 repo）＋安裝模式標記**。`ppt-master` `v6.10.0` → **`v8.2.0`**（skill-only zip 22,568,789 bytes，SHA-256 `7b46498a…f3d`；保留 `templates/local/decks/` FII decks；重套 page-total patch；本機 Python 3.15.3 安裝 `requirements.txt`，超出上游文件 3.10–3.14 範圍，僅為 host 驗證註記）；`archify` `v3.2.0` → **`v3.4.0`**（`archify.zip` 6,710,629 bytes，SHA-256 `559015d0…a799`；lock 更新為 ref `v3.4.0` / tree `d30c4c15…`）；`playwright-mcp` `0.0.86` → **`0.0.88`**；`codebase-memory-mcp` `0.12.1` → **`0.13.0`**（官方 `install.ps1 --skip-config`，binary SHA-256 `CFF0F3E7…`）；`token-monitor` `v0.94.0` → **`v0.114.0`**（維護者手動預先升級，主機驗證）。**installMode 標記**：`token-monitor` = `manual`（完全手動安裝）、`pwsh7` = `semi-manual`（半手動安裝：opencode 提供官方 GitHub 連結 → 使用者手動下載安裝最新 PowerShell → opencode 接手 wrapper 與路徑串接）。FII `zh_tw`／`zh_cn` 模板移除重複 CJK fallback 字型後 3 語系皆 4/4 通過 v8.2 checker。詳見 `CHANGELOG.md` 與下方驗證證據。
 - `2.3.2-docs-9`（2026-12-26）：**pwsh7 退役自託管 PowerShell 打包**。`packs/pwsh7/README.md`、根 README、manifest、`templates/global-AGENTS.md` 改指[官方 PowerShell releases](https://github.com/PowerShell/PowerShell/releases) 與手動安裝 **`PowerShell-7.6.11-win-x64.msi`**（7.6 LTS，118,083,584 bytes，SHA-256 `630c66f5…9db87`；上游 v7.6.11 發布日 2026-12-08，支援至 2028-11-14）。GitHub `latest` 指向無 MSI 的 `v7.7.1`，文件明講不要下載它。manifest 加 `sourceRepo` + `release: v7.6.11`。強制規則保留（Windows 10/11 內建 5.1 不得使用），**例外條款**同步到 repo 模板與主機全域 `AGENTS.md`：僅當 PowerShell 7 無法執行、只能用原生 5.1 時，先說明原因與影響並取得同意才可例外，不得默默退回。**實測**：MSI 7.6.11 在 zh-TW Big5 主控台（`chcp 950`）以 `-NoProfile` 啟動，`[Console]::OutputEncoding` 仍為 `950 / big5`；有手動 profile 才 `65001 / utf-8` → 仍保留 wrapper（未來版本若無 profile 即原生 UTF-8 才退役並回寫 repo）。wrapper 重建（5,632 bytes，SHA-256 `53B7E50F…4B97`），解析順序改為 `%ProgramFiles%\PowerShell\7\pwsh.exe` → PATH `pwsh`，移除 portable `%USERPROFILE%\.config\opencode\pwsh7` 路徑；`shell-utf8.cmd` 同步。驗證全數通過後才發佈 wrapper-only release **`pwsh7-wrapper-v1`**（`pwsh-utf8-wrapper.exe` + `.sha256`，GitHub 與 Forgejo）。舊 release 資產（`pwsh7-v7.4.6`／`7.4.22`／`7.6.10`，各 5 資產）與 tag 從兩邊 remote 刪除。主機端：移除使用者 PATH 的 portable 目錄、刪除 `%USERPROFILE%\.config\opencode\pwsh7`、替換 `pwsh-utf8-wrapper.exe`、更新全域 `AGENTS.md`。版號維持 `2.3.2`。
 
@@ -93,6 +94,7 @@
 - `packs/` — Pack 文件與流程：
   `ppt-master/decks`（FII 2026 三語系版模：`fii_2026_zh_tw`／`zh_cn`／`en`；舊版在 `_Archive/`）、`pwsh7`、`linux-flatpak-deploy`（Ubuntu flatpak/AppImage 部署 runbook，含 AppImageLauncher／Wayland 補充）、`archify`、`playwright-mcp`、`codebase-memory-mcp`、`token-monitor`
 - `docs/PACK-GUIDE.md` — Skill / Command 撰寫最低要求（新增 Pack 時需遵守）
+- `docs/_archive/README-2026-12-26.md` — 退役的舊版 repo 首頁（目前首頁為根目錄 `README.md`）
 - `UPSTREAM.md` — 上游來源與刪減原則（lazy-packs、andrej-karpathy-skills、ponytail、mattpocock/skills、obra/superpowers）
 
 ## 最近變更（0.2.6 → 2.0.16；2.3.2 見上節）
