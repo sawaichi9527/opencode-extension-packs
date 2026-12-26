@@ -2,14 +2,15 @@
 
 ## Upstream Contract
 
-- Release: `v0.94.0`
+- Release: `v0.114.0`
 - Repository: `Javis603/token-monitor`
 - License: MIT
 - Author: Javis (`@Javis603`)
 - Distribution: GitHub Releases only — Windows x64 NSIS installer and portable `.exe`, macOS `.dmg`
   (signed and notarized), Linux x64 `.AppImage`. Not published to winget or the Microsoft Store.
-- Bundled scan engine: `Javis603/tokscale` @ `06a9f162` (release tag `token-monitor-06a9f162`)
+- Bundled scan engine: observed `v0.114.0` host install bundles `@tokscale/cli` / `cli-win32-x64-msvc` **4.27.1** (package metadata: `junhoyeo/tokscale`); earlier `v0.60.0`/`v0.61.0` evidence recorded downstream `Javis603/tokscale` @ `06a9f162` (tag `token-monitor-06a9f162`) at 4.17.0
 - Data sources are read-only local files; nothing in OpenCode is configured or modified
+- Installation mode: **fully manual** (`installMode: "manual"` in `manifest/packs.json`) — the user downloads, verifies, installs, and updates the app; OpenCode/repo never installs it
 
 ## Verification Status
 
@@ -19,15 +20,19 @@
 | Windows 10 IoT Enterprise LTSC 2021 (19044 / 21H2), x64, **no WSL installed** | **Verified** on `v0.60.0` (2026-09-23) | Portable, NSIS installer, and headless agent all exercised end to end; evidence below. The installed app then updated itself in place to `v0.61.0`, but no Windows-side evidence was re-collected for that version |
 | Ubuntu 26.04.1 LTS (Resolute Raccoon), x86_64, GNOME **Wayland**, glibc 2.43 | **Verified** on `v0.61.0` (2026-09-23) | Installed via **AppImageLauncher 3.0.0-beta-2** + `libfuse2t64` (real AppImage through FUSE); native Wayland; in-app updater active; evidence below. Confirmed on **two machines**, one of which also runs **LM Studio** as its inference backend — see [LM Studio logging](README.md#lm-studio-needs-its-own-server-logging) |
 | Ubuntu desktop (x86_64, X11, glibc) | **Verified** on `v0.60.0` and `v0.61.0` (2026-09-23) | AppImage launched (direct via FUSE and via `--appimage-extract`); widget window rendered, OpenCode usage non-zero, WSL correctly reported as absent; evidence below |
-| Windows 10 IoT Enterprise LTSC 2021 (19044 / 21H2), x64 | **Verified** on `v0.94.0` (maintainer-reported, 2026-11-20) | Manually verified by the maintainer on the Windows host after the pin update; no artifact hashes, screenshots, or route detail captured |
+| Windows 10 IoT Enterprise LTSC 2021 (19044 / 21H2), x64 | **Verified** on `v0.114.0` (host-verified, 2026-12-26) | Maintainer manually upgraded beforehand from upstream `v0.114.0` (published 2026-12-25); verified on the Windows host: registry `DisplayName`/`DisplayVersion` `0.114.0`, `Token Monitor.exe` `FileVersion 0.114.0` / `ProductVersion 0.114.0.0`, app processes running, install files dated 2026-12-25, bundled `tokscale 4.27.1` reports OpenCode ~22.2K messages; no artifact hash/screenshot captured for this version |
 | Windows 11 | Not verified by the team | Supported upstream, same installer and prerequisites |
 | macOS | Not verified by the team | Supported upstream; out of scope for this pack |
 
 Treat the pack as validated only on rows marked Verified.
 
-> `v0.94.0` was pinned on 2026-11-20 and **manually verified by the maintainer** on the Windows
-> host. That verification is maintainer-reported: no artifact hashes, screenshots, or route detail
-> were captured, so the detailed evidence below still describes `v0.60.0` / `v0.61.0`.
+> `v0.114.0` (upstream 2026-12-25) is the current pin. It was manually upgraded on the Windows host
+> by the maintainer ahead of the repo update and host-verified on 2026-12-26: the installed
+> uninstall entry reports `Token Monitor 0.114.0` / `DisplayVersion 0.114.0`, the executable's
+> file version is `0.114.0` (product `0.114.0.0`), running processes were present, and the bundled
+> `tokscale 4.27.1` CLI reported OpenCode usage non-zero (~22.2K messages). Artifact hashes and
+> screenshots were not captured for this version; detailed artifact evidence below remains for
+> `v0.60.0` / `v0.61.0`.
 
 ## Verified Environment
 

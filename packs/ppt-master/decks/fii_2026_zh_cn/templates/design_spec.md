@@ -49,11 +49,11 @@ placeholders:
 
 | Role | Font stack | Application |
 | --- | --- | --- |
-| 标题 | `"Microsoft YaHei", "Noto Sans SC", Arial, sans-serif` | 封面主标、页标题与结尾标语 |
-| 正文 | `"Microsoft YaHei", "Noto Sans SC", Arial, sans-serif` | 内文、目录项目与说明 |
+| 标题 | `"Microsoft YaHei", Arial, sans-serif` | 封面主标、页标题与结尾标语 |
+| 正文 | `"Microsoft YaHei", Arial, sans-serif` | 内文、目录项目与说明 |
 | 标签／页码 | `Arial, "Microsoft YaHei", sans-serif` | 页脚、页码与英文标签 |
 
-以 Windows 内建微软雅黑为主，Noto Sans SC 为跨平台回退；不依赖额外字体安装。
+以 Windows 内建微软雅黑为主，Arial 为拉丁字母回退；单一字型堆叠只保留一个 CJK 与一个 Latin face，不依赖额外字型安装。
 
 字级基准：封面 72 px、目录 58.67 px、页标题 32 px、正文 18 px、页码 13.33 px、结尾 58.67 px。页码由两部分组成：`{{PAGE_NUM}}` 导出为 PowerPoint 的 slidenum 字段，会自动跟随页序；总页数 `/N` 是 Layout 上的静态文字（`Title and Content` 的 `layout-page-total`）。PowerPoint 没有自动“总页数”字段；FII 以 `layout-page-total` 配合导出 patch 或 `FII_PageTotals.ppam` 自动维护，未安装时才需在“视图 > 幻灯片母版”手动修改该 Layout 的 `/N`。
 

@@ -93,8 +93,9 @@
       "documentation": "packs/pwsh7/README.md",
       "sourceRepo": "https://github.com/PowerShell/PowerShell",
       "release": "v7.6.11",
+      "installMode": "semi-manual",
       "audience": ["windows", "environment"],
-      "description": "Mandatory on Windows 10/11 opencode hosts: install official PowerShell 7.6.11 LTS from upstream (PowerShell-7.6.11-win-x64.msi, manual install; 7.7.1 has no MSI) to replace built-in PowerShell 5.1. This repo publishes only the small UTF-8 wrapper (pwsh7-wrapper-v1), no PowerShell packages. Native 5.1 is allowed only as a consented exception when PowerShell 7 cannot execute."
+      "description": "Semi-manual installation: OpenCode provides the official GitHub Releases link; the user manually downloads and installs the latest PowerShell (PowerShell-7.6.11-win-x64.msi; 7.7.1 has no MSI), then OpenCode takes over wrapper deployment, PATH, and opencode.jsonc shell wiring. Mandatory on Windows 10/11 to replace built-in PowerShell 5.1; this repo publishes only the small UTF-8 wrapper (pwsh7-wrapper-v1). Native 5.1 only as a consented exception when PowerShell 7 cannot execute."
     },
     {
       "id": "linux-flatpak-deploy",
@@ -113,7 +114,7 @@
       "tier": "optional",
       "kind": "external-skill",
       "sourceRepo": "https://github.com/hugohe3/ppt-master",
-      "release": "v6.10.0",
+      "release": "v8.2.0",
       "audience": ["documents", "presentations", "python"],
       "documentation": "packs/ppt-master/README.md",
       "compatibility": "packs/ppt-master/compatibility.md",
@@ -125,7 +126,7 @@
       "tier": "optional",
       "kind": "external-skill",
       "sourceRepo": "https://github.com/tt-a1i/archify",
-      "release": "v3.2.0",
+      "release": "v3.4.0",
       "audience": ["architecture", "documents", "presentations"],
       "documentation": "packs/archify/README.md",
       "compatibility": "packs/archify/compatibility.md",
@@ -137,7 +138,7 @@
       "tier": "optional",
       "kind": "external-mcp",
       "sourceRepo": "https://github.com/microsoft/playwright-mcp",
-      "package": "@playwright/mcp@0.0.86",
+      "package": "@playwright/mcp@0.0.88",
       "mcpServer": "playwright",
       "audience": ["web", "swqa"],
       "documentation": "packs/playwright-mcp/README.md",
@@ -150,7 +151,7 @@
       "tier": "optional",
       "kind": "external-mcp",
       "sourceRepo": "https://github.com/DeusData/codebase-memory-mcp",
-      "package": "codebase-memory-mcp@0.12.1",
+      "package": "codebase-memory-mcp@0.13.0",
       "mcpServer": "codebase-memory-mcp",
       "audience": ["code-analysis", "architecture"],
       "documentation": "packs/codebase-memory-mcp/README.md",
@@ -163,11 +164,12 @@
       "tier": "optional",
       "kind": "external-tool",
       "sourceRepo": "https://github.com/Javis603/token-monitor",
-      "release": "v0.94.0",
+      "release": "v0.114.0",
+      "installMode": "manual",
       "audience": ["windows", "linux", "opencode", "observability"],
       "documentation": "packs/token-monitor/README.md",
       "compatibility": "packs/token-monitor/compatibility.md",
-      "description": "Install the upstream local-first desktop widget that tracks token usage, cost, and provider limits for OpenCode and other AI coding tools, without configuring OpenCode."
+      "description": "Fully manual installation: the user downloads, verifies, installs, and updates the upstream local-first desktop widget from GitHub Releases; OpenCode does not download/install it or configure anything. Tracks token usage, cost, and provider limits for OpenCode and other AI coding tools."
     }
   ]
 }

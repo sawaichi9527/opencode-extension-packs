@@ -101,6 +101,7 @@ cp ./decks/decks_index.json "$decks/"
 > 6.10.0 起另支援 Git-ignored 的個人模板層 `templates/local/<kind>/`（含
 > `templates/local/decks/`），內建層與個人層會在記憶體中合併。Skill-only 安裝（非 Git
 > checkout）可把團隊 Deck 複製到 `templates/decks/`，或放進 `templates/local/decks/`。
+> v8.2.0 仍維持此合併行為；更新 Skill 目錄時請保留 `templates/local/`（團隊 FII Deck 所在）。
 
 > 路徑提醒：已安裝的 Skill 可能在原生 `~/.config/opencode/skills/ppt-master/`，或相容
 > `~/.agents/skills/ppt-master/`（`npx skills add -g -a opencode` 的實際落點）。上例使用原生路徑，

@@ -7,13 +7,14 @@
 | 項目 | 值 |
 |---|---|
 | 版本 | `2.3.2`（`VERSION` / `manifest/packs.json`；基於 OpenCode 2.3.2 驗證。上一版 `2.0.16`） |
-| HEAD | `main`（最新變更 `2.3.2-docs-9`：pwsh7 退役自託管 PowerShell 打包、改指官方 7.6.11 MSI、wrapper 重建發 `pwsh7-wrapper-v1`；實際 SHA 以 `git log -1` 為準） |
+| HEAD | `main`（最新變更 `2.3.2-docs-10`：外部／Optional pin 更新至 PPT Master v8.2.0、Archify v3.4.0、Playwright MCP 0.0.88、Codebase Memory MCP 0.13.0、Token Monitor v0.114.0；新增 installMode 標記；實際 SHA 以 `git log -1` 為準） |
 | 相容性 | **僅支援 OpenCode v2.x.x**——v1 慣例（agent `permission` map、`bash`/`task` action、單數 `command/`、`mcp` 直掛 server 名、`enabled` 欄位）已全部移除 |
 | 三方同步 | 本地 `main` = GitHub `origin/main` = Forgejo `forgejo/main`；推送順序固定 origin → forgejo。Forgejo remote：`http://192.168.23.167:3000/BBDU28500/opencode-extension-packs.git`（repo 在 Forgejo 上屬 `BBDU28500`）。實際 SHA 以 `git log -1` 為準 |
 | working tree | clean；`main` 三方一致；`v2.3.2` 發布於 `ab6166e`；舊自託管 `pwsh7-v7.4.6`／`pwsh7-v7.4.22`／`pwsh7-v7.6.10` release 與 tag 已於 2026-12-26 從兩邊 remote 刪除；新 wrapper-only release `pwsh7-wrapper-v1` 發布（tag `pwsh7-wrapper-v1`） |
 
 ## 2.3.2 變更（2026-11-20 起；最新 2026-12-26）
 
+- `2.3.2-docs-10`（2026-12-26）：**外部／Optional pack 更新（本機驗證後回寫 repo）＋安裝模式標記**。`ppt-master` `v6.10.0` → **`v8.2.0`**（skill-only zip 22,568,789 bytes，SHA-256 `7b46498a…f3d`；保留 `templates/local/decks/` FII decks；重套 page-total patch；本機 Python 3.15.3 安裝 `requirements.txt`，超出上游文件 3.10–3.14 範圍，僅為 host 驗證註記）；`archify` `v3.2.0` → **`v3.4.0`**（`archify.zip` 6,710,629 bytes，SHA-256 `559015d0…a799`；lock 更新為 ref `v3.4.0` / tree `d30c4c15…`）；`playwright-mcp` `0.0.86` → **`0.0.88`**；`codebase-memory-mcp` `0.12.1` → **`0.13.0`**（官方 `install.ps1 --skip-config`，binary SHA-256 `CFF0F3E7…`）；`token-monitor` `v0.94.0` → **`v0.114.0`**（維護者手動預先升級，主機驗證）。**installMode 標記**：`token-monitor` = `manual`（完全手動安裝）、`pwsh7` = `semi-manual`（半手動安裝：opencode 提供官方 GitHub 連結 → 使用者手動下載安裝最新 PowerShell → opencode 接手 wrapper 與路徑串接）。FII `zh_tw`／`zh_cn` 模板移除重複 CJK fallback 字型後 3 語系皆 4/4 通過 v8.2 checker。詳見 `CHANGELOG.md` 與下方驗證證據。
 - `2.3.2-docs-9`（2026-12-26）：**pwsh7 退役自託管 PowerShell 打包**。`packs/pwsh7/README.md`、根 README、manifest、`templates/global-AGENTS.md` 改指[官方 PowerShell releases](https://github.com/PowerShell/PowerShell/releases) 與手動安裝 **`PowerShell-7.6.11-win-x64.msi`**（7.6 LTS，118,083,584 bytes，SHA-256 `630c66f5…9db87`；上游 v7.6.11 發布日 2026-12-08，支援至 2028-11-14）。GitHub `latest` 指向無 MSI 的 `v7.7.1`，文件明講不要下載它。manifest 加 `sourceRepo` + `release: v7.6.11`。強制規則保留（Windows 10/11 內建 5.1 不得使用），**例外條款**同步到 repo 模板與主機全域 `AGENTS.md`：僅當 PowerShell 7 無法執行、只能用原生 5.1 時，先說明原因與影響並取得同意才可例外，不得默默退回。**實測**：MSI 7.6.11 在 zh-TW Big5 主控台（`chcp 950`）以 `-NoProfile` 啟動，`[Console]::OutputEncoding` 仍為 `950 / big5`；有手動 profile 才 `65001 / utf-8` → 仍保留 wrapper（未來版本若無 profile 即原生 UTF-8 才退役並回寫 repo）。wrapper 重建（5,632 bytes，SHA-256 `53B7E50F…4B97`），解析順序改為 `%ProgramFiles%\PowerShell\7\pwsh.exe` → PATH `pwsh`，移除 portable `%USERPROFILE%\.config\opencode\pwsh7` 路徑；`shell-utf8.cmd` 同步。驗證全數通過後才發佈 wrapper-only release **`pwsh7-wrapper-v1`**（`pwsh-utf8-wrapper.exe` + `.sha256`，GitHub 與 Forgejo）。舊 release 資產（`pwsh7-v7.4.6`／`7.4.22`／`7.6.10`，各 5 資產）與 tag 從兩邊 remote 刪除。主機端：移除使用者 PATH 的 portable 目錄、刪除 `%USERPROFILE%\.config\opencode\pwsh7`、替換 `pwsh-utf8-wrapper.exe`、更新全域 `AGENTS.md`。版號維持 `2.3.2`。
 
 - 版號 `2.0.16` → **`2.3.2`**：依「版號 = 該次檢討時基於驗證的 OpenCode 版本」規則，對齊目前主機的 OpenCode 桌面版 2.3.2（CLI `2.3.2-x64`）。同步更新 `VERSION`、`manifest/packs.json`、README 狀態列、本文件。
@@ -26,6 +27,25 @@
 - `2.3.2-docs-5`：依 demo 回饋修正三語系版模——目錄垂直線改為 Slide-local 可編輯裝飾線、內容頁標題 24→32 px 並在 spec 記錄字級、頁碼改為「目前頁 slidenum 欄位 + Layout 靜態 `/N`」、英文結尾改用來源框與 48 px 以容納 `Share · Collaborate · Thrive`。`{{PAGE_NUM}}` 匯出後是真正的 `<a:fld type="slidenum">`，新增頁面會自動跟隨；總頁數 `/N` 在投影片母片的 `Title and Content` Layout 修改一次。
 - `2.3.2-docs-6`：總頁數全自動化。確認 PowerPoint 沒有 total-slides 欄位、upstream ppt-master v6.10.0 也沒有此功能；改由三層維護——(1) 本機 `svg_to_pptx.py` 的 page-total patch 在匯出時把 `layout-page-total` 寫成實際頁數、(2) `packs/ppt-master/tools/sync_page_totals.py`（同步安裝為 `scripts/`）可同步既有 PPTX 或 SVG project、(3) `packs/ppt-master/addins/FII_PageTotals.ppam` 在 PowerPoint 新增頁／儲存／放映前／視窗切換時即時更新。已用 PowerPoint COM 實測：新增頁 `3/4→4/5`、刪除頁儲存後 `4/5→3/4`；頁碼與總頁數 baseline 對齊（目前頁結束 x=1236、`/N` 起 x=1237；slot bounds `1120 689.9 117 20.53` 讓新頁 placeholder 與 `/N` 同高），`sync_page_totals.py` 也會把既有 deck 的 placeholder top/height 對齊到 `/N`。
 - `2.3.2-docs`：外部 pin 再刷新——`@playwright/mcp@0.0.82` → **`0.0.86`**、`codebase-memory-mcp@0.11.0` → **`0.12.1`**；`pwsh7` 由 PowerShell 7.4.6 升到 **7.6.10 LTS**（先經 7.4.22；因 7.4 LTS 已於 2026-11-10 EOL，改採支援至 2028-11-14 的 7.6 LTS，未採用 STS 的 7.7.0），本機驗證 `PowerShell 7.6.10` / `utf-8`。`codebase-memory-mcp` 0.12.1 在 Windows 的 `initialize` 冷啟動實測約 8.2 秒，超過 OpenCode 預設 5000 ms MCP timeout（程序以 255 結束、UI 顯示失敗），已在設定加 `"timeout": 30000` 並於 `packs/codebase-memory-mcp/` 記錄；binary 改以上游 `install.ps1` 安裝到 `%LOCALAPPDATA%\Programs\codebase-memory-mcp`（單純覆蓋檔案會留下不一致的 activation state）。版號仍為 `2.3.2`（OpenCode 版本未變，僅外部 pin 與自託管資產更新）。
+
+## 本次 Session 驗證證據（2026-12-26 pack updates）
+
+| 項目 | 指令／檢查 | 結果 |
+|---|---|---|
+| Archify 3.4.0 doctor | `node ~/.agents/skills/archify/bin/archify.mjs doctor` | exit 0；所有 renderer/runtime `[ok]`（Node v24.18.0） |
+| Archify 3.4.0 demo | `node .../archify.mjs demo <temp>` | exit 0；`archify-demo.html` 產生 |
+| Archify 3.4.0 check | `node .../archify.mjs check <demo.html>` | exit 0；`ok: true`、composition 0 errors / 0 warnings |
+| Archify 3.4.0 validate | `node .../archify.mjs validate lifecycle examples/agent-run.lifecycle.json` | exit 0；9 artifact checks、0 errors / 0 warnings |
+| PPT Master 8.2.0 init | `python scripts/project_manager.py init smoke --format ppt169`（scratch 目錄） | exit 0；建立 `projects/smoke_ppt169_20261226` |
+| PPT Master 8.2.0 scaffold | `project_manager.py scaffold-spec` / `scaffold-lock` `projects/smoke_ppt169_20261226` | 皆 exit 0；`design_spec.md`、`spec_lock.md` 建立 |
+| PPT Master 8.2.0 entrypoints | `svg_to_pptx.py --help`、`source_to_md.py --help` | 皆 exit 0（Python 3.15.3，`python-pptx 1.0.2`） |
+| FII 模板 zh_tw／zh_cn／en | `svg_quality_checker.py <deck>/templates --template-mode --canonical-authoring --format ppt169` | 皆 4/4 fully passed、0 errors |
+| Page-total export patch | 4-slide demo copy（`/N`）+ `svg_to_pptx.py --quick-generate --no-notes` | exit 0；log `Page totals: synced 1 part(s) to /4`；layout shape `/4`；4 slides |
+| Page-total sync CLI | `sync_page_totals.py <pptx> --dry-run` → normal → `--dry-run` | aligned 1 placeholder → aligned 1 → 0/0（idempotent） |
+| Playwright MCP 0.0.88 | `npx.cmd -y @playwright/mcp@0.0.88 --version`；MCP stdio probe | `Version 0.0.88`；initialize ~4.0 s（Playwright `1.67.0-alpha-2026-12-17`）、25 tools |
+| Codebase Memory MCP 0.13.0 | `install.ps1 --skip-config`；`--version`；MCP stdio probe | checksum verified；`0.13.0`；SHA-256 `CFF0F3E7…`；initialize 7,714 ms、17 tools |
+| Token Monitor 0.114.0 | registry／exe version／process／bundled `tokscale` | `DisplayVersion 0.114.0`、`FileVersion 0.114.0`／`ProductVersion 0.114.0.0`、運行中、OpenCode ~22.2K messages |
+| PowerShell／pwsh7 | 前節 `docs-9` 驗證沿用；本節無版本變更 | `pwsh` → `C:\Program Files\PowerShell\7\pwsh.exe` 7.6.11 |
 
 ## 本次 Session 驗證證據（2026-11-21 00:42 +08:00）
 
@@ -105,12 +125,12 @@
 
 ## 目前 Pin（外部來源）
 
-- `ppt-master` → `hugohe3/ppt-master@v6.10.0`
-- `archify` → `tt-a1i/archify@v3.2.0`
-- `playwright-mcp` → microsoft/playwright-mcp，`@playwright/mcp@0.0.86`
-- `codebase-memory-mcp` → DeusData/codebase-memory-mcp，`codebase-memory-mcp@0.12.1`
-- `pwsh7` → **官方 PowerShell 7.6.11 LTS**（[上游 releases](https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11) 的 `PowerShell-7.6.11-win-x64.msi`，手動安裝；支援至 2028-11-14；下一個 LTS 出現時啟動升級評估；本 repo 不再託管 PowerShell 安裝檔，只保留 wrapper release `pwsh7-wrapper-v1`）
-- `token-monitor` → `Javis603/token-monitor@v0.94.0`（`external-tool`；pin 於 2026-11-20 更新並由維護者手動驗證，未留存雜湊／截圖；既有完整證據為 `v0.60.0`／`v0.61.0`：Ubuntu desktop（x64, X11, glibc）與 Ubuntu 26.04.1（Wayland, AppImageLauncher）、Windows 10 IoT Enterprise LTSC 2021 已於 2026-09-23 由 App 內建 updater 更新至 `v0.61.0`）
+- `ppt-master` → `hugohe3/ppt-master@v8.2.0`（`ppt-master-skill-v8.2.0.zip`；runtime 文件 3.10–3.14）
+- `archify` → `tt-a1i/archify@v3.4.0`
+- `playwright-mcp` → microsoft/playwright-mcp，`@playwright/mcp@0.0.88`
+- `codebase-memory-mcp` → DeusData/codebase-memory-mcp，`codebase-memory-mcp@0.13.0`
+- `pwsh7` → **官方 PowerShell 7.6.11 LTS**（[上游 releases](https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11) 的 `PowerShell-7.6.11-win-x64.msi`，手動安裝；支援至 2028-11-14；下一個 LTS 出現時啟動升級評估；本 repo 不再託管 PowerShell 安裝檔，只保留 wrapper release `pwsh7-wrapper-v1`）；`installMode: semi-manual`（半手動安裝）
+- `token-monitor` → `Javis603/token-monitor@v0.114.0`（`external-tool`；`installMode: manual` 完全手動安裝；2026-12-25 上游發布，維護者手動預先升級後於 2026-12-26 主機驗證 registry `DisplayVersion 0.114.0`、exe `FileVersion`/`ProductVersion` `0.114.0`、程序運行中；完整 artifact 證據仍為 `v0.60.0`／`v0.61.0`）
 - （已移除）`token-usage` → 原 `ramtinJ95/opencode-tokenscope@1.8.1`，2.0.12 移除（僅適用 OpenCode v1）
 
 ## 發布與驗證

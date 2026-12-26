@@ -49,11 +49,11 @@ placeholders:
 
 | Role | Font stack | Application |
 | --- | --- | --- |
-| 標題 | `"Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif` | 封面主標、頁標題與結尾標語 |
-| 正文 | `"Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif` | 內文、目錄項目與說明 |
+| 標題 | `"Microsoft JhengHei", Arial, sans-serif` | 封面主標、頁標題與結尾標語 |
+| 正文 | `"Microsoft JhengHei", Arial, sans-serif` | 內文、目錄項目與說明 |
 | 標籤／頁碼 | `Arial, "Microsoft JhengHei", sans-serif` | 頁尾、頁碼與英文標籤 |
 
-以 Windows 內建微軟正黑體為主，Noto Sans TC 為跨平台回退；不依賴額外字型安裝。
+以 Windows 內建微軟正黑體為主，Arial 為拉丁字母回退；單一字型堆疊只保留一個 CJK 與一個 Latin face，不依賴額外字型安裝。
 
 字級基準：封面 72 px、目錄 58.67 px、頁標題 32 px、正文 18 px、頁碼 13.33 px、結尾 58.67 px。頁碼由兩部分組成：`{{PAGE_NUM}}` 匯出為 PowerPoint 的 slidenum 欄位，會自動跟隨頁序；總頁數 `/N` 是 Layout 上的靜態文字（`Title and Content` 的 `layout-page-total`）。PowerPoint 沒有自動「總頁數」欄位；FII 以 `layout-page-total` 搭配匯出 patch 或 `FII_PageTotals.ppam` 自動維護，未安裝時才需在「檢視 > 投影片母片」手動修改該 Layout 的 `/N`。
 

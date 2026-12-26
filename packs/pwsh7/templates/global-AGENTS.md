@@ -60,6 +60,7 @@ pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString(); [Console]::Outpu
 ## 安裝來源
 
 - **Windows 版本要求**：Windows 10/11 內建只有 PowerShell 5.1 → **必須**安裝官方 PowerShell 7.6.11（LTS）替代；若主機上的 `pwsh` **不存在或版本低於 7.6.11**，同樣要**安裝/升級為 7.6.11**。目前不採用 `7.7.x`（STS，且 7.7.1 未提供 MSI）。
+- **安裝模式（半手動）**：OpenCode 提供官方 GitHub Releases 連結；使用者手動下載並安裝最新 PowerShell 版本（目前建議 `PowerShell-7.6.11-win-x64.msi` LTS）；安裝完成後由 OpenCode 接手後續 UTF-8 wrapper 與路徑串接部署流程。
 - **官方下載**：[PowerShell/PowerShell releases](https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11) 的 `PowerShell-7.6.11-win-x64.msi`（手動下載安裝；本 repo 不託管 PowerShell 安裝檔）。
 - Pack 文件：`packs/pwsh7/README.md`（本 repository）；可直接複製的全域規則模板：`packs/pwsh7/templates/global-AGENTS.md`
 - 實體：`C:\Program Files\PowerShell\7\pwsh.exe`（官方 MSI 預設安裝路徑）

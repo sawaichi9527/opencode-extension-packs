@@ -15,7 +15,7 @@ so there is no OpenCode version constraint on this pack. See
 ## Official Source
 
 - Repository: <https://github.com/Javis603/token-monitor>
-- Release: `v0.94.0`
+- Release: `v0.114.0`
 - License: MIT
 - Author: Javis (`@Javis603`)
 - Upstream documentation: <https://github.com/Javis603/token-monitor#readme>
@@ -24,6 +24,14 @@ so there is no OpenCode version constraint on this pack. See
 
 This repository does not fork, vendor, repackage, or host Token Monitor or its binaries. Download
 the executables from the official GitHub Releases page and verify them as described below.
+
+## Installation mode — fully manual (完全手動安裝)
+
+This pack is **fully manual** (`manifest/packs.json`: `"installMode": "manual"`). The user
+downloads, verifies, installs, and updates Token Monitor themselves from the official upstream
+GitHub Releases. OpenCode and this repository never download, execute, or deploy the installer or
+app on the user's behalf, and never modify `opencode.jsonc` or any OpenCode configuration; this
+pack only documents prerequisites, installation steps, and verification checklists.
 
 ## Relationship to OpenCode
 
@@ -43,14 +51,15 @@ route was exercised; the detailed evidence lives in [compatibility.md](compatibi
 | Windows 10 IoT Enterprise LTSC 2021 (build `19044` / 21H2), x64, no WSL | `v0.60.0` | Portable, NSIS installer, and headless agent, all end to end |
 | Ubuntu 26.04.1 LTS (x86_64), GNOME Wayland, glibc 2.43 | `v0.61.0` | AppImage integrated with AppImageLauncher — on **two machines**, one of which also serves as an LM Studio inference backend |
 | Ubuntu desktop (x86_64), X11, glibc | `v0.60.0`, `v0.61.0` | AppImage, both directly through FUSE and via `--appimage-extract` |
-| Windows 10 IoT Enterprise LTSC 2021 (build `19044` / 21H2), x64 | `v0.94.0` (maintainer-reported, 2026-11-20) | Manually verified by the maintainer after the pin update; no evidence captured |
+| Windows 10 IoT Enterprise LTSC 2021 (build `19044` / 21H2), x64 | `v0.114.0` (host-verified, 2026-12-26) | User (maintainer) manually upgraded beforehand from upstream `v0.114.0` (2026-12-25); verified: registry `DisplayVersion 0.114.0`, `Token Monitor.exe` `FileVersion 0.114.0` / `ProductVersion 0.114.0.0`, app processes running, bundled `tokscale 4.27.1` reports OpenCode ~22.2K messages |
 
 Windows 11 and macOS are supported upstream but have **not** been verified by the team, and no ARM64
 Windows build has been verified. Treat an unlisted route as unverified.
 
-> `v0.94.0` (2026-11-19) is the current pin and was **manually verified by the maintainer** on
-> 2026-11-20 (maintainer-reported; no artifact hashes or screenshots captured). The rows above
-> remain the detailed evidence baseline for earlier versions.
+> `v0.114.0` (upstream 2026-12-25) is the current pin. The host was manually upgraded by the
+> maintainer ahead of this pack update and verified on 2026-12-26 (registry, executable version,
+> running process, bundled engine output; see compatibility.md). Artifact hashes and screenshots
+> remain recorded for earlier versions only.
 
 ## Tool-specific prerequisites
 
@@ -108,7 +117,7 @@ Linux is published as a single x64 `.AppImage` (no installer). macOS ships a sig
 ### 1. Download
 
 ```powershell
-$v = "0.94.0"
+$v = "0.114.0"
 $d = "$env:TEMP\token-monitor"; New-Item -ItemType Directory -Force $d | Out-Null
 $base = "https://github.com/Javis603/token-monitor/releases/download/v$v"
 curl.exe -L --retry 5 --retry-delay 3 -o "$d\Token-Monitor-Setup-$v.exe" "$base/Token-Monitor-Setup-$v.exe"
@@ -223,7 +232,7 @@ Uninstalling removes the program and shortcuts but **leaves** `%APPDATA%\Token M
 ### 1. Download and verify
 
 ```bash
-v=0.94.0
+v=0.114.0
 d=~/token-monitor; mkdir -p "$d"; cd "$d"
 base="https://github.com/Javis603/token-monitor/releases/download/v$v"
 curl -L --retry 5 --retry-delay 3 -O "$base/latest-linux.yml"
@@ -240,23 +249,23 @@ actual=$(openssl dgst -sha512 -binary "Token-Monitor-$v.AppImage" | base64 -w0)
 ### 2. Run
 
 ```bash
-chmod +x Token-Monitor-0.94.0.AppImage
-./Token-Monitor-0.94.0.AppImage          # requires libfuse2 (libfuse.so.2)
+chmod +x Token-Monitor-0.114.0.AppImage
+./Token-Monitor-0.114.0.AppImage          # requires libfuse2 (libfuse.so.2)
 ```
 
 Without `libfuse2`, unpack and run the extracted tree instead (see
 [compatibility.md](compatibility.md#linux-notes)):
 
 ```bash
-./Token-Monitor-0.94.0.AppImage --appimage-extract
+./Token-Monitor-0.114.0.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 
 On a Wayland desktop, if the window behaves oddly (for example it cannot be resized with the mouse), force the X11/XWayland backend:
 
 ```bash
-./Token-Monitor-0.94.0.AppImage --ozone-platform=x11
-# or: ELECTRON_OZONE_PLATFORM_HINT=x11 ./Token-Monitor-0.94.0.AppImage
+./Token-Monitor-0.114.0.AppImage --ozone-platform=x11
+# or: ELECTRON_OZONE_PLATFORM_HINT=x11 ./Token-Monitor-0.114.0.AppImage
 ```
 
 An X11 session already uses X11, so the flag is unnecessary there.
@@ -278,7 +287,7 @@ its own, so without it the launcher AppImageLauncher generates cannot start the 
 
 1. Download and verify as in step 1, copy to `~/Applications/`, and `chmod +x` it.
 2. In Files, double-click the AppImage and choose **Integrate and run** (not "Run once"); on the CLI
-   this is `ail-cli integrate ~/Applications/Token-Monitor-0.94.0.AppImage`.
+   this is `ail-cli integrate ~/Applications/Token-Monitor-0.114.0.AppImage`.
 3. AppImageLauncher keeps the file under `~/Applications/` (appending a content hash to the name),
    writes `~/.local/share/applications/appimagekit_*-Token_Monitor.desktop`, and adds `--no-sandbox`
    to `Exec=` (the FUSE image's `chrome-sandbox` cannot be setuid root).
@@ -349,23 +358,25 @@ Download it with `curl.exe`, verify SHA256
 
 ## Scan engine
 
-Token Monitor bundles a pinned downstream build of tokscale — `Javis603/tokscale` @ `06a9f162`,
-release tag `token-monitor-06a9f162`, `win32-x64` SHA256 `d9fa1810…` — instead of the plain npm
-release, because it depends on that fork's `client,workspace,session,model` grouping and its
-`sessions`/`workspaces` metadata. Do not substitute an npm tokscale release for the bundled binary:
-older upstream builds read only OpenCode's legacy `storage/message/` layout and report zero usage on
+Token Monitor bundles its scan engine (`@tokscale/cli` / `@tokscale/cli-win32-x64-msvc`) inside the
+app rather than using a system npm install. The installed `v0.114.0` on the host bundles **4.27.1**
+(`package.json` version 4.27.1, package metadata pointing at `junhoyeo/tokscale`). Earlier evidence
+for `v0.60.0` / `v0.61.0` recorded a downstream fork, `Javis603/tokscale` @ `06a9f162`
+(`token-monitor-06a9f162`, `win32-x64` SHA256 `d9fa1810…`), bundled at 4.17.0. Either way, never
+substitute a separately installed tokscale for the bundled binary when reconciling usage: older
+plain npm builds read only OpenCode's legacy `storage/message/` layout and report zero usage on
 OpenCode 1.2+.
 
-The Linux AppImage bundles both `gnu` and `musl` builds of the same 4.17.0 engine
-(`@tokscale/cli-linux-x64-gnu` / `-musl`). On glibc distributions the `gnu` build is selected and
-supports the full `client,workspace,session,model` grouping; the `musl` build only accepts the
-shorter groupings. See [compatibility.md](compatibility.md#linux-notes).
+The `v0.61.0` Linux AppImage was recorded as bundling both `gnu` and `musl` builds of its 4.17.0
+engine (`@tokscale/cli-linux-x64-gnu` / `-musl`); on glibc distributions the `gnu` build is
+selected and supports the full `client,workspace,session,model` grouping. See
+[compatibility.md](compatibility.md#linux-notes).
 
 ## Update Policy
 
 - The pinned version lives in the `release` field of `manifest/packs.json` and in this document;
   update both together.
-- Upstream releases very frequently (for example `v0.61.0` → `v0.94.0` across several weeks). Re-read
+- Upstream releases very frequently (for example `v0.61.0` → `v0.114.0` across several weeks). Re-read
   [compatibility.md](compatibility.md) before moving the pin.
 - This pack tracks release tags only, never upstream commits.
 

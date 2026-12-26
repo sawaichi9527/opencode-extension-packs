@@ -7,7 +7,8 @@ PPT Master is an upstream presentation workflow Skill, not source code maintaine
 ## Official Source
 
 - Repository: <https://github.com/hugohe3/ppt-master>
-- Release: `v6.10.0`
+- Release: `v8.2.0`
+- Release asset: `ppt-master-skill-v8.2.0.zip` (22,568,789 bytes, SHA-256 `7b46498a164aaa60853ea66abfe11e1e5aa9d98afdc400635211b24bdff07f3d`, skill-only package)
 - License: MIT
 - Runtime: Python 3.10–3.14 (upstream supports up to 3.14)
 - Upstream documentation: <https://github.com/hugohe3/ppt-master#quick-start>
@@ -64,10 +65,15 @@ pip install -r requirements.txt
 On Windows, follow the upstream Windows installation guide and use `python` when `python3` is unavailable.
 
 From 6.7.2 onward, Skill-only installations create new projects in the current working folder
-(`projects/<name>_<format>_<YYYYMMDD>`) instead of inside the installed Skill directory. From
+(`projects/<name>_<format>_<YYYYMMDD>`) instead of inside the installed Skill directory. Since
 6.10.0, templates registered through Create Template go to the Git-ignored
 `templates/local/<kind>/` layer, and `update_repo.py` migrates older personal entries out of the
-tracked `*_index.json` files.
+tracked `*_index.json` files; keep `templates/local/` (for example the team FII decks) when
+replacing the Skill directory. v8.0 rebuilt the workflow around Quick Mode as the default one-pass
+authoring route (Guided Mode is now constraint-first); v8.2.0 adds the `compositions/` study
+templates and the `grant_defense` deck. Because upstream still has no total-slides field, reapply
+[patches/page-total-export.md](patches/page-total-export.md) after each update or run
+[`tools/sync_page_totals.py`](tools/sync_page_totals.py) on exported decks.
 
 Verify the installation from any working folder:
 
@@ -82,4 +88,4 @@ Restart OpenCode after the Skill is installed. Use it only when the task require
 
 ## Update Policy
 
-Review the upstream release before updating. Update the `release` field in `manifest/packs.json` and this document together, then re-run the Python dependency and workflow smoke checks.
+Review the upstream release before updating. Update the `release` field in `manifest/packs.json` and this document together, then re-run the Python dependency and workflow smoke checks. After replacing the installed Skill, re-apply the page-total export patch (or verify the CLI sync helper) and re-run the FII deck template check; the v8.2 checker warns on redundant same-script font fallbacks, so keep one CJK + one Latin face per stack.

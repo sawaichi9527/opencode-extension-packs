@@ -10,7 +10,8 @@ It is an upstream Skill, not source code maintained by this repository.
 ## Official Source
 
 - Repository: <https://github.com/tt-a1i/archify>
-- Release: `v3.2.0`
+- Release: `v3.4.0`
+- Release archive: `archify.zip` (6,710,629 bytes, SHA-256 `559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799`)
 - License: MIT
 - Runtime: Node.js 18 or newer
 
@@ -25,7 +26,7 @@ Install the upstream Skill globally using the Skills CLI:
 npx skills add tt-a1i/archify -g -a opencode --copy -y
 ```
 
-Or download `archify.zip` from the upstream `v3.2.0` release and copy its `archify/` folder to
+Or download `archify.zip` from the upstream `v3.4.0` release and copy its `archify/` folder to
 the global skill directory (`~/.config/opencode/skills/archify` or `~/.agents/skills/archify`).
 
 Verify the installation with the packaged CLI:
@@ -45,6 +46,19 @@ Archify 3.x is a major release. Guided/story views and ordinary share-card expor
 existing schema-v1 diagram inputs remain supported and already generated HTML keeps its embedded
 viewer. Review the upstream `CHANGELOG.md` ("Upgrading from 2.x") before replacing an older
 installation, and re-check existing automation that referenced the removed views.
+
+## Upgrading From 3.2.0
+
+- **3.3.0** adds automatic architecture layout (`layout.mode: "auto"`), Code Analysis / diagnosis
+  and Atlas tooling, Story walkthroughs with video export, and the optional `archify-pr` companion
+  Skill. The installed Skill no longer ships pre-rendered example HTML (about 22 MB installed).
+- **3.4.0** adds Offline Direct Edit mode in the Viewer, four hand-drawn presets (`sketch`,
+  `pastel`, `playbook`, `notebook`), the Direction 1 visual system with +28 semantic icons,
+  editable PowerPoint (`.pptx`) Story decks and `.excalidraw` export, bundled `pt-BR`/`ja` Viewer
+  catalogs, and an automatic layout/routing overhaul across all diagram types. `archify.zip` is
+  now built and attached to the GitHub Release (not tracked in Git).
+- `skill-release.json` now reports `version: 3.4.0` and `updateManifestUrl`
+  `https://archify.si/skill-updates/archify/stable.json`.
 
 ## Update Policy
 

@@ -2,8 +2,8 @@
 
 ## Upstream Contract
 
-- Release: `v0.0.86`
-- Package: `@playwright/mcp@0.0.86`
+- Release: `v0.0.88`
+- Package: `@playwright/mcp@0.0.88`
 - Runtime requirement: Node.js 18 or newer
 - Client: OpenCode local MCP configuration
 - Upstream server: `microsoft/playwright-mcp`
@@ -12,10 +12,20 @@
 
 1. Confirm Node.js 18 or newer and npm/npx are available.
 2. Confirm the active `opencode.jsonc` contains a `playwright` entry under `mcp.servers`.
-3. Confirm the package version is pinned to `0.0.86`.
+3. Confirm the package version is pinned to `0.0.88`.
 4. Restart OpenCode completely.
 5. Verify the server starts and the browser tools are visible.
 6. Use a non-sensitive test page before attempting a real workflow.
+
+## Verified on Host (Windows 10 LTSC 2021, Node.js v24.18.0, 2026-12-26)
+
+- `npx.cmd -y @playwright/mcp@0.0.88 --version` → `Version 0.0.88` (exit 0).
+- MCP stdio probe with `npx.cmd -y @playwright/mcp@0.0.88 --headless`: `initialize` answered in
+  ~4.0 s via npx (server info `Playwright` `1.67.0-alpha-2026-12-17`), `tools/list` returned 25
+  `browser_*` tools, no error.
+- Host `opencode.jsonc` `mcp.servers.playwright.command` updated to
+  `["npx.cmd", "-y", "@playwright/mcp@0.0.88"]`; OpenCode restart is required for the running app
+  to pick up the new pin.
 
 ## Security Boundaries
 

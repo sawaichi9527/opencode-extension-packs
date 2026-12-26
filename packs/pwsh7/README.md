@@ -2,6 +2,14 @@
 
 Requires official **PowerShell 7.6.11 LTS** on Windows 10/11 opencode hosts instead of the built-in Windows PowerShell 5.1, which lacks UTF-8 support and modern syntax.
 
+## Installation mode — semi-manual (半手動安裝)
+
+This pack is **semi-manual** (`manifest/packs.json`: `"installMode": "semi-manual"`):
+
+1. **OpenCode provides** the official [PowerShell/PowerShell releases](https://github.com/PowerShell/PowerShell/releases) link, the pinned MSI asset + SHA-256, manual install steps, and this wrapper/path-wiring guide.
+2. **The user manually** downloads and installs the latest PowerShell version from that official GitHub link (today: `PowerShell-7.6.11-win-x64.msi` LTS; `7.7.1` has no MSI) with UAC elevation.
+3. **OpenCode then takes over** the remaining deployment: downloading or compiling the UTF-8 wrapper, wiring the `opencode.jsonc` `shell` entry, confirming PATH resolves to `C:\Program Files\PowerShell\7\pwsh.exe`, and running the version / UTF-8 / CJK verification checks.
+
 ## Source (official upstream, no PowerShell packages hosted in this repo)
 
 - **Upstream releases**: https://github.com/PowerShell/PowerShell/releases
@@ -40,7 +48,7 @@ pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString(); [Console]::Outpu
 - Make the rule apply to every project on the host by installing the global spec: copy [`templates/global-AGENTS.md`](templates/global-AGENTS.md) into `%USERPROFILE%\.config\opencode\AGENTS.md`. OpenCode loads that file for all sessions and working directories, so a project-level `AGENTS.md` that still shows `powershell ...` examples is overridden by it (fix the project copy as well).
 - **Exception**: native Windows PowerShell 5.1 may be invoked **only** when PowerShell 7 cannot execute the task and only native 5.1 can handle it (for example a 5.1-only legacy module or behaviour). State the reason and impact first and get the user's consent; never silently fall back to 5.1. Prefer rewriting the script/command to be PowerShell 7 compatible.
 
-## Install PowerShell 7.6.11 (manual, official MSI)
+## Install PowerShell 7.6.11 (semi-manual step 1 — user, manual, official MSI)
 
 1. Download `PowerShell-7.6.11-win-x64.msi` from the official release page:
    https://github.com/PowerShell/PowerShell/releases/download/v7.6.11/PowerShell-7.6.11-win-x64.msi
@@ -60,7 +68,7 @@ msiexec /i .\PowerShell-7.6.11-win-x64.msi
 
 4. This repo does not host or mirror PowerShell archives. Do not install `7.7.1` (no MSI) for this pack; the pinned line is 7.6 LTS.
 
-## UTF-8 wrapper (kept — still required on 7.6.11)
+## UTF-8 wrapper (semi-manual step 2 — OpenCode takes over after the user's install; kept — still required on 7.6.11)
 
 Measured on an MSI-installed **7.6.11** in a zh-TW default Big5 console (`chcp 950`):
 

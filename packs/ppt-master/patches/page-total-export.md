@@ -1,7 +1,7 @@
 # Page-total export patch
 
 This is a **team-local extension**, not part of upstream PPT Master
-(`hugohe3/ppt-master` v6.10.0). It makes `svg_to_pptx.py` write the real total
+(`hugohe3/ppt-master` v8.2.0). It makes `svg_to_pptx.py` write the real total
 page count into the FII `layout-page-total` shape at export time.
 
 Upstream only converts a whole page-number text into a `slidenum` field; it has
@@ -87,7 +87,10 @@ Then inspect:
 python -c "from pptx import Presentation; p=Presentation(r'<out>.pptx'); print([sh.text_frame.text for l in p.slide_masters[0].slide_layouts for sh in l.shapes if 'page-total' in sh.name])"
 ```
 
-Expected: `['/4']` for a four-page deck.
+Expected: `['/4']` for a four-page deck. Verified against `v8.2.0` on 2026-12-26 with a
+4-slide demo project (`Page totals: synced 1 part(s) to /4`, exported layout
+shape text `['/4']`, `sync_page_totals.py` then aligned 1 placeholder and was
+idempotent on re-run).
 
 After a PPT Master update, reapply this patch or run
 [`../tools/sync_page_totals.py`](../tools/sync_page_totals.py) on each exported
