@@ -95,7 +95,7 @@
       "release": "v7.6.11",
       "installMode": "semi-manual",
       "audience": ["windows", "environment"],
-      "description": "Semi-manual installation: OpenCode provides the official GitHub Releases link; the user manually downloads and installs the latest PowerShell (PowerShell-7.6.11-win-x64.msi; 7.7.1 has no MSI), then OpenCode takes over wrapper deployment, PATH, and opencode.jsonc shell wiring. Mandatory on Windows 10/11 to replace built-in PowerShell 5.1; this repo publishes only the small UTF-8 wrapper (pwsh7-wrapper-v1). Native 5.1 only as a consented exception when PowerShell 7 cannot execute."
+      "description": "Semi-manual installation: OpenCode provides the official GitHub Releases link; the user manually downloads and installs the latest PowerShell (PowerShell-7.6.11-win-x64.msi; 7.7.1 has no MSI), then OpenCode takes over wrapper deployment, PATH, and opencode.jsonc shell wiring. Mandatory on Windows 10/11 to replace built-in PowerShell 5.1; this repo publishes only the small UTF-8 wrapper (pwsh7-wrapper-v1). Native 5.1 only as a consented exception when PowerShell 7 cannot execute. Secondary supplement: packs/pwsh7/DSH.md records the DSH (DeepSeek Harness) host deployment — the wrapper belongs on DSH's interactive-terminal seam only; its non-interactive pwsh tool seam points directly at the MSI exe (DSH pins UTF-8 per command itself)."
     },
     {
       "id": "linux-flatpak-deploy",

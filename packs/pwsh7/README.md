@@ -126,6 +126,15 @@ Write-Host '測試中文 UTF-8：測試通過'; $PSVersionTable.PSVersion; [Cons
 | `shell-utf8.cmd` | cmd-entry fallback wrapper for manual/debug invocation (`cmd /c`), not for `opencode.jsonc` (`shell` must be an `.exe`) |
 | `templates/global-AGENTS.md` | Ready-to-copy global spec for `%USERPROFILE%\.config\opencode\AGENTS.md` — mandates PowerShell 7.6.11 for every session/project on the host, with the native-5.1-only exception |
 | `pwsh-utf8-wrapper.exe` | Release asset (`pwsh7-wrapper-v1`) — rebuilt prebuilt exe, skip compiling |
+| `DSH.md` | Secondary supplement — DSH (DeepSeek Harness) host deployment: wrapper seam split (interactive terminal → wrapper; non-interactive pwsh tool → direct MSI exe), config snippet, verification evidence |
+
+## Other hosts — DSH (secondary supplement)
+
+OpenCode remains the **primary** host for this pack (the `"shell"` wiring above). The DSH
+(DeepSeek Harness) host deployment is recorded as a **parallel secondary supplement**:
+[`DSH.md`](DSH.md). Headline: the wrapper applies to DSH's **interactive-terminal** seam only
+(the twin of the `"shell"` entry); DSH's non-interactive `pwsh` tool seam already pins UTF-8
+per command, so it points directly at the MSI exe.
 
 ## LTS upgrade policy
 

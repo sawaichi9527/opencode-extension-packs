@@ -147,6 +147,17 @@
 
 結論：兩種方式都能把應用程式部署到同一台 Linux desktop，但**能否用 system mode 取決於 sudo 是否可用**。dsh 強在本機直接診斷（summary 路徑拼法、`wmctrl` 抓 class），privileged/home 編輯交由用戶本機 terminal；opencode 場次受 `NoNewPrivs` 限制只能 user mode，並補上「AppImage 免 FUSE 啟動仍要保留 `APPIMAGE` 才能用內建更新」這個關鍵修正——**兩份文件合起來才是完整鏈**：dsh 提供 system mode 的 flathub summary／`/etc/environment`／dock `StartupWMClass`，opencode 提供 user mode 與 AppImage 更新器（問題 4）。
 
+### DSH 主機（Windows）：pwsh7 wrapper 的接缝拆分（2026-12-26）
+
+DSH（DeepSeek Harness）作為第二个 host 部署同一個 MSI 7.6.11 + `pwsh7-wrapper-v1` 栈——**次要補充**，opencode 仍是主要 host（本 pack README 的 `"shell"` 串接）。實測於 2026-12-26（DSH web GUI、Windows 10 zh-TW Big5、profile overlay `patchReload: live`）。完整文件：[packs/pwsh7/DSH.md](packs/pwsh7/DSH.md)（CHANGELOG `2.6.7-docs-1`）。
+
+核心结论——「opencode 的 wrapper 配置是否適用 DSH」的答案是**按接缝拆分**，wrapper 只適用其中一個：
+
+- **非互動 `pwsh` 工具**（`pwsh-sandbox` → `dsh-pwsh-local`，管線 stdio，`-Command <ENCODING_PREAMBLE + cmd>`）：**不需要** wrapper——DSH 自帶 `ENCODING_PREAMBLE` 每命令钉死 UTF-8，且 .NET 對 redirected stdout 預設即 UTF-8（實測子 pwsh 管線上下文回報 `utf-8`；本 repo 測到 950/big5 只發生在真 console）→ `pwshPath` 直指 MSI exe（本就是 DSH 解析第一候選，显式配置只是去掉環境依賴）。
+- **互動終端機**（`dsh-api-terminal-controller` → PTY；opencode `"shell"` 的 DSH 同構映射）：**需要** wrapper——真 Big5 console 下 7.6.11 `-NoProfile` 回報 950，瀏覽器終端機模擬器按 UTF-8 解 → 亂碼；wrapper 的 `chcp 65001` + UTF-8（不重定向 stdio、PTY 安全、argv 保真、exit code 透傳）正是修復 → `shell.path` 指 wrapper。
+
+教訓（可移植）：**判斷 wrapper 該不該放在某接缝，看該接缝的 stdio 是真 console 還是 pipe**——真 console 才受 code page（950/65001）影響，需要 chcp；pipe 上下文的編碼由寫入端（`ENCODING_PREAMBLE`／.NET redirected 預設）決定，wrapper 只剩 chcp 子行程與行程跳轉的成本。DSH 升级後需重驗此拆分（見 DSH.md Caveats）。
+
 ## 目前 Pin（外部來源）
 
 - `ppt-master` → `hugohe3/ppt-master@v8.2.0`（`ppt-master-skill-v8.2.0.zip`；runtime 文件 3.10–3.14）

@@ -65,7 +65,7 @@ VERSION / CHANGELOG.md / handoff.md
 | Archify | external-skill | 架構／流程／時序／資料流／狀態／ERD／Class／Tree／Timeline／Waterfall 圖生成，以及一頁式 explainer |
 | Playwright MCP | external-mcp | 瀏覽器自動化 MCP |
 | Codebase Memory MCP | external-mcp | 程式碼記憶與檢索 MCP |
-| `pwsh7` | tooling（半手動安裝） | 官方 PowerShell 7.6.11 LTS（使用者手動下載安裝上游 win-x64 MSI；Windows 主機**強制**替代內建 5.1；安裝完成後由 OpenCode 接手 UTF-8 wrapper 與路徑串接） |
+| `pwsh7` | tooling（半手動安裝） | 官方 PowerShell 7.6.11 LTS（使用者手動下載安裝上游 win-x64 MSI；Windows 主機**強制**替代內建 5.1；安裝完成後由 OpenCode 接手 UTF-8 wrapper 與路徑串接；DSH（DeepSeek Harness）主機並行次要佈署見 [`packs/pwsh7/DSH.md`](packs/pwsh7/DSH.md)） |
 | `linux-flatpak-deploy` | tooling | Ubuntu desktop 的 flatpak／AppImage 部署與除錯 runbook（文件型，非 OpenCode 可安裝能力） |
 | Token Monitor | external-tool（完全手動安裝） | 桌面 widget（Windows／Linux）：追蹤 OpenCode 等 38+ AI coding tool 的 token／成本／額度（不變更 OpenCode 設定；使用者全程手動下載、安裝與更新） |
 
